@@ -1,0 +1,16 @@
+/* 全屏页的开场：底先到，标题落下，格子从左上往右下铺开，说明从右边滑入，全程约半秒。
+   只在 #panel.fresh 时播（ui.js 的 panel() 刚打开那一下加上），点选、切换重画时不重播。只动 transform 和 opacity，不碰布局；
+   3D 模型的容器（.bld3d、.doll）本身不加动画，跟着整页淡入。
+   右侧说明沿用 ui2.css 的 u2side 这个名字：换名字的话，fresh 去掉时会再播一遍。 */
+.ui2{--soft:cubic-bezier(.05,.7,.1,1)}
+@keyframes mvdown{from{opacity:0;transform:translateY(-1.6rem)}}
+@keyframes mvup{from{opacity:0;transform:translateY(1.6rem)}}
+@keyframes mvtile{from{opacity:0;transform:translateY(1.4rem) scale(.92)}}
+.ui2 #panel.fresh .tb{animation:mvdown .3s var(--soft) backwards}
+.ui2 #panel.fresh .bb{animation:mvup .3s .12s var(--soft) backwards}
+.ui2 #panel.fresh :is(.det,.info,.bldinfo){animation:u2side .34s .1s var(--soft) backwards}
+.ui2 #panel.fresh :is(.side2,.snav)>*{animation:mvup .26s calc(var(--n,0)*22ms + 40ms) var(--soft) backwards}
+/* 格子和卡片：延迟 = 列加行，超出的一律按最后一档，免得长列表拖时间 */
+.ui2 #panel.fresh :is(.grid2,.wares)>*{animation:mvtile .28s calc(var(--c,0)*16ms + var(--r,4)*16ms + 40ms) var(--soft) backwards}
+.ui2 #panel.fresh :is(.slot,.rqcols>*){animation:mvtile .3s calc(var(--n,0)*16ms + 80ms) var(--soft) backwards}
+@media (prefers-reduced-motion:reduce){.ui2 #panel.fresh *{animation:none!important}}
