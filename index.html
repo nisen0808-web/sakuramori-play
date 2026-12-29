@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>樱守之里 3D 试玩版</title>
-<meta name="sakura:version" content="2026.12.29（32bbf7e）">
+<meta name="sakura:version" content="2026.12.29（8b43ce6）">
 <meta name="sakura:feedback" content="https://github.com/nisen0808-web/sakuramori-play/issues/new">
 <meta name="sakura:credits" content="credits.html">
 <link rel="manifest" href="app/manifest.webmanifest">
@@ -23,9 +23,9 @@ addEventListener('error',function(e){if(!window.__sakura&&e.message)sakuraFail('
   try{var g=document.createElement('canvas').getContext('webgl2');if(!g)throw 0;var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){sakuraFail('浏览器没有开启 3D 加速（WebGL 2），打不开游戏。请换个浏览器，或在浏览器设置里打开硬件加速')}
 })();
 </script>
-<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=32bbf7e" } }</script>
-<link rel="modulepreload" href="lib/three.module.js?v=32bbf7e">
-<link rel="modulepreload" href="js/game.js?v=32bbf7e">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=8b43ce6" } }</script>
+<link rel="modulepreload" href="lib/three.module.js?v=8b43ce6">
+<link rel="modulepreload" href="js/game.js?v=8b43ce6">
 <link rel="icon" type="image/png" href="assets/icons/ui-shrine.png">
 <meta name="description" content="一款日式塔防加动作 RPG 的 3D 网页试玩版。从灯、影丸、葵、弁丸、山吹和朔六位守人中选择一位，白天采集建村，任意墙段装门，夜里守住樱守碑。对空靠弓櫓、冰灯笼、雷鼓台和箭楼。类似手游的塔防 ARPG。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,14 +94,14 @@ body.touch .title-keys{display:none}
 body:not(.touch) .title-touch{display:none}
 @keyframes tuthl{0%,100%{box-shadow:0 0 0 2px #ffd84a,0 0 10px 2px #ffd84a88}50%{box-shadow:0 0 0 4px #fff3b8,0 0 26px 8px #ffd84acc}}
 </style>
-<link rel="stylesheet" href="css/ui2.css?v=32bbf7e">
-<link rel="stylesheet" href="css/guard.css?v=32bbf7e">
-<link rel="stylesheet" href="css/motion.css?v=32bbf7e">
-<link rel="stylesheet" href="css/avatar.css?v=32bbf7e">
-<link rel="stylesheet" href="css/show.css?v=32bbf7e">
-<link rel="stylesheet" href="css/ui3.css?v=32bbf7e">
-<link rel="stylesheet" href="css/screen.css?v=32bbf7e">
-<link rel="stylesheet" href="css/desk.css?v=32bbf7e">
+<link rel="stylesheet" href="css/ui2.css?v=8b43ce6">
+<link rel="stylesheet" href="css/guard.css?v=8b43ce6">
+<link rel="stylesheet" href="css/motion.css?v=8b43ce6">
+<link rel="stylesheet" href="css/avatar.css?v=8b43ce6">
+<link rel="stylesheet" href="css/show.css?v=8b43ce6">
+<link rel="stylesheet" href="css/ui3.css?v=8b43ce6">
+<link rel="stylesheet" href="css/screen.css?v=8b43ce6">
+<link rel="stylesheet" href="css/desk.css?v=8b43ce6">
 </head>
 <body>
 <div id="view"></div>
@@ -187,12 +187,15 @@ body:not(.touch) .title-touch{display:none}
 <div id="dialog"><div id="dlg-name"></div><div id="dlg-text"></div><small>点一下或按 Esc 关闭</small></div>
 <div id="help"><div data-say>
   <h2>怎么玩</h2>
-  <p><b>守村的一天</b>　白天不限时，去墙外砍树、采石、翻废屋，打来的钱、妖骨和经验先进钱袋，回樱守碑旁才入账，倒下会撒掉一半。血条下面那条细的是经验，「待入账」是还在钱袋里的，回碑旁入账就升级。每讨伐 10 只小怪必出一只小首领「赤鬼头目」，每 50 只必出一只大首领「酒吞童子」（灯、塔、村民、宠物打死的都算，左上角写着还差几只）。白天出来的在你附近的野地里，走近才动手；夜里出来的跟着那一波杀进来。打倒保底掉好装备和大量妖骨、玉钢。任意一段空墙位都能装门，村里至少留一扇门。准备好按 {{night}} 守夜。守住了天亮自动存档；樱守碑碎了可以按当前布防再守这一夜，或读清晨存档。</p>
+  <p><b>守村的一天</b>　白天不限时，去墙外砍树、采石、翻废屋，打来的钱、妖骨和经验先进钱袋，回樱守碑旁才入账，倒下会撒掉一半。血条下面那条细的是经验，「待入账」是还在钱袋里的，回碑旁入账就升级。每讨伐 10 只小怪必出一只小首领「赤鬼头目」，每 50 只必出一只大首领「酒吞童子」（灯、塔、村民、宠物打死的都算，左上角写着还差几只）。白天出来的在你附近的野地里，走近才动手；夜里出来的跟着那一波杀进来。打倒保底掉好装备和大量妖骨、玉钢。任意一段空墙位都能装门，村里至少留一扇门。准备好按 {{night}} 守夜。守住了天亮自动存档；樱守碑碎了可以按当前布防再守这一夜，入夜前保存成功时，也能读回开战前的存档。</p>
   <p><b>重击与追击</b>　按住 {{charge}} 或屏幕上的「蓄」，金光亮起再松手。满蓄重击能破防挑空，背靠城墙的妖怪被撞上墙时会露出破绽。也可防御时按住普攻，翻滚或施法结束后接蓄力。打中的普攻接技能，整套技能威力提升 25%。空斩命中再按普攻可使出落樱击。</p>
-  <p><b>刀与身法</b>　点按或长按 {{attack}} 连攻三段，第三击能打断巨鬼蓄力。{{skill}}、{{skill2}} 各装一招职业技能，每个职业 4 招（1、2、4、5 级学会），在「技能」里换。防御只有一个键（{{defend+}}），不用卡时机：修验者按住挡、挡住一下接着按攻击是见切；忍者点一下翻滚，滚完下一刀必定会心；阴阳师点一下放符盾，替你挡一段伤害；退魔师按住金刚身，四面减伤、把身边的妖怪引过来。{{jump}}起跳，空中按 {{attack}} 转身空斩，能砍到天上盘旋的鸦天狗。道场习得返刀，食堂用餐强化攻击。对空还可以靠弓櫓、冰灯笼、雷鼓台和箭楼；大筒打不到天上。躲开红圈，石墙能挡翻墙河童。</p>
+  <p><b>刀与身法</b>　点按或长按 {{attack}} 连攻三段，第三击能打断巨鬼蓄力。{{skill}}、{{skill2}} 各装一招职业技能，在「技能」里查看已学会的招式并换招。用 {{defend+}} 施展职业防御。修验者按住挡、挡住一下接着按攻击是见切；忍者点一下翻滚，滚完下一刀必定会心；阴阳师点一下放符盾，替你挡一段伤害；退魔师按住金刚身，四面减伤、把身边的妖怪引过来。山吹和朔的防御见下方。{{jump}}起跳，空中按 {{attack}} 转身空斩，能砍到天上盘旋的鸦天狗。道场习得返刀，食堂用餐强化攻击。对空还可以靠弓櫓、冰灯笼、雷鼓台和箭楼；大筒打不到天上。躲开红圈，石墙能挡翻墙河童。</p>
+  <p><b>山吹·巫</b>　敲手鼓指挥两只宠物。按 {{defend+}}「召回」，宠物会回到脚边，替你挡住接下来 1.5 秒的攻击。倒下的伙伴也会被带回来，趁机救起它。</p>
+  <p><b>朔·鬼</b>　独自出村会持续掉血，击败妖怪后收集血珠续命。按 {{defend+}}「记仇」，接下来 3 秒的伤害先记账。随后 4 秒内每打中一次抵掉四分之一，击败一只就全部抵消，到期再扣余下的血。</p>
+  <p><b>护阵与重守</b>　在碑旁击中敌人、精准防御或打断攻城蓄力都能补充护阵，倒地会清空护阵。按 {{report}} 看战报，点「整夜伤碑最多」能回看这种敌人对石碑伤害最高的一击。守城前或波间可以换阵，城墙先破就试试「固守城门」，漏怪伤碑就选「死守石碑」。</p>
   <p><b>每天出村</b>　清晨村外冒出三处地方，一天只来得及去两处，左上角「出村」写明报酬、能带路。端掉妖怪巢，今夜那个方向的妖怪少三成；救回被困的工匠，有空床就住下，还自带铺子；宝箱守得越严，装备越好。</p>
   <p><b>升级三选一</b>　第 1 夜开打前得到第一样，之后每升一级再得一样，整局有效。有强化可选时，右边会亮一枚金色的「强化待选」牌子，点它或按 {{boons}} 打开选择栏；打开时游戏暂停，不限时。不急的话先接着玩，次数会攒着。挑过的在「技能」里看。小首领掉「重抽」，大首领给一次更强的「极」。</p>
-  <p><b>村民与救援</b>　酒馆招人，民居给床位。白天跟村民交谈、接委托。靠近倒地的村民按 {{interact}} 救助，医馆能集中救治，温泉能恢复状态。</p>
+  <p><b>村民与救援</b>　酒馆招人，民居给床位。白天跟村民交谈、接委托。救过的村民可能会把经历告诉邻居。商铺发货后，去指定城门外找金旗货车，靠近后随车走完全程，收货时多得一份。靠近倒地的村民按 {{interact}} 救助，医馆能集中救治，温泉能恢复状态。</p>
   <p><b>小镇长大</b>　繁荣度 = 人口 ×2 + 所有设施等级之和。第一次到 10 碑前点灯，夜里碑旁 8 米内的妖怪不再狂暴；到 25 南边路口立牌坊，每天清晨有香火钱，酒馆多来一位应征者；到 45 牌坊下开市集，货摊九折、士气每天 +5；到 70 镇外种满樱树，樱守碑血量上限 +20%。长出来的不会再收回。</p>
   <p><b>战况</b>　点小地图或按 {{tactics}} 俯瞰塔的射程和战线，点地面标记，战斗继续。靠近破口按 {{interact}} 用木材抢堵。身边有几样东西时，右边会列出来：滚轮换，{{interact}} 确认，也可以直接点那个人或房子。点右边石碑头像或按 {{report}} 回看战报和定位待修处。</p>
   <p><b>采集与前哨</b>　墙外有带金圈的小采集点，采完会倒下，过一会儿在别处再长出来；也有林场、石场、铁砂矿，采空了天亮恢复一半。靠近按 {{interact}} 采集。樵夫小屋、石切场、铁砂炉要建在对应资源点旁边，村里有完好的仓库就天亮自动收货。</p>
@@ -201,11 +204,11 @@ body:not(.touch) .title-touch{display:none}
   <p><b>物理和忍术</b>　伤害只分两种：刀砍、弓箭、大筒是物理；忍术、符咒、狐火、冰灯笼、雷鼓台是忍术。妖怪挨了打，血条旁会标「物抗 / 忍抗 / 物弱 / 忍弱」，砍不动就换忍术。{{jutsu}} 放忍术，{{jutsuNext}} 换招，等级到了自动学会：火遁（1 级）、风遁（2 级，加速）、雷遁（3 级，追天上的）、土遁（4 级，减伤）、烟遁（5 级，让妖怪打空）。铁匠铺能给刀附魔（炎、雷、霜），每一刀追加一下忍术伤害。</p>
   <p><b>樱守碑</b>　按 {{interact}} 存档或升阶。第 2 天起，入夜前可以在这里立一个誓：自己把今晚弄难一点，守住了多拿强化。升阶能多建塔，也会立刻引来一波攻城。开局选定的守人不能换。</p>
   <p><b>背后灵</b>　开局送一位，按 {{guardian}} 叫到背后，再按收回。叫出来先花 10 点蓝条，之后每秒扣 2.5，这期间蓝条不自己回，它收掉一只妖怪还回 6 点。你在打谁它就跟着打谁，扑出去时挨的打有一半算在你身上，被首领的大招打中会散掉，要等一会儿才能再叫。每个角色带一位，白天在「背后灵」里换。新的靠拆灵卡：货摊每天卖 5 张，妖怪偶尔会掉。</p>
-  <p><b>守人：</b>灯·修验者（居合、燕返、旋风斩、破军突）、影丸·忍者（影走、苦无雨、旋风踢、影分身）、葵·阴阳师（狐火、五芒封印、回春符、落雷符）、弁丸·退魔师（震地、旋棍、铁山靠、狮子吼）。开局选定一位，职业不能换，等级、装备、附魔都跟着这位守人走。</p>
+  <p><b>六位守人</b>　灯·修验者持刀格挡，影丸·忍者翻滚反击，葵·阴阳师用符术远攻，弁丸·退魔师引敌护村，山吹·巫指挥双宠，朔·鬼独行作战。开局选定一位，职业不能换，等级、装备、附魔都跟着这位守人走。</p>
   <p><b>夜相：</b>第 4 夜满月、第 8 夜雷雨。第 6、7、9 夜是浓雾、血月、鸦群，先后每局不同。白天就会预告，场面也会跟着变。</p>
   <p><b>操作：</b>{{up}} {{left}} {{down}} {{right}} 移动（方向跟着镜头），{{attack+}}连斩（第三下最重；上一刀命中后马上接下一刀，伤害更高），{{skill}}、{{skill2}} 两招技能（普攻命中后按可以直接取消收招接技能），{{defend+}}防御，{{quick1}}、{{quick2}} 吃东西，{{tool}} 用道具，{{jump}}跳（空中按 {{attack}} 空斩），{{jutsu}} 忍术、{{jutsuNext}} 换招，{{ultimate}} 奥义（攒满后），{{heavy}} 吃团子，{{interact}} 交互，{{gear}} 角色。这些键和鼠标右键放哪一招，都能在「设置」的「键位和鼠标右键」里改。镜头：右键或中键拖动转（左右拖转方向、上下拖调俯仰），{{camL}}、{{camR}} 也能左右转，滚轮缩放，点小地图旁的罗盘或中键单击回正（俯仰一起回正）。点一下关闭。</p>
 </div></div>
 
-<script type="module" src="js/game.js?v=32bbf7e" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
+<script type="module" src="js/game.js?v=8b43ce6" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
 </body>
 </html>
