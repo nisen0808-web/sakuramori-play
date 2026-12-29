@@ -1,0 +1,28 @@
+/* 电脑屏幕：超宽屏上主画面的零件往中间收、标题页的全屏键、帧率读数。手机不受影响（--side 一直是 0）。
+   --side：主画面左右各空多少；--page：背包这种整页左右各空多少。game.js 的 spread() 按 js/display.js 的 REACH、PAGE 算，普通比例的屏幕都是 0。
+   用外边距挪，不用 translate：party 里的开始守夜键是按整个屏幕定位的，父级一有位移它就跟着错位。 */
+:root{--side:0px;--page:0px}
+.ui2 :is(#stat,#party,#activity,#feedbox,#crew,#quick){margin-left:calc(var(--side)/var(--hz,1))} /* --hz：这几样整体缩放过，外边距也会跟着缩，先除回来 */
+.ui2 :is(#day2,#minimap,#compass,#skills,#msgs,#nightres.hud,#prompt,#combo,#skillcall.hud),.ui3 #party #goal-btn{margin-right:calc(var(--side)/var(--hz,1))}
+.ui2 :is(#nightres,#skillcall):not(.hud){margin-right:var(--side)}
+
+/* 整页：底图照样铺满整块屏幕（写 body>.full，不写 .full：大招键攒满时也叫 full），里面的东西用透明边框让到中间（和 screen.css 里手机躲刘海是同一个办法） */
+@media (pointer:fine){
+ .ui2 :is(#panel,#help,#title,body>.full){border:0 solid #0000;border-width:0 var(--page);background-origin:border-box!important}
+ .ui2 .sky2{inset:0 calc(var(--page)*-1)!important}
+ .ui2 #buildbar{border:0 solid #0000;border-width:0 var(--page);background-origin:border-box}
+ .ui2 #panel.side{border-width:0 var(--side)} /* 右侧半屏和主画面右边那排对齐，正好盖住小地图 */
+ .ui2 .bs-skip{margin-right:var(--side)}
+}
+
+/* 标题页的全屏键：和右上角的设置对着。进了游戏收起来，用设置里的开关或 Alt+Enter，免得和左上角的血条挤 */
+.ui2 #full.desk{margin-left:var(--page);cursor:pointer;transition:background .15s}.ui2 #full.desk:hover{background:#2c3550d9}
+.ui2 #full.desk small{font:700 1.25rem/1 var(--sans);opacity:.7}
+.ui2 body:is(.playing,:has(#title.picking)) #full.desk{display:none}
+
+/* 设置里字数多的选项左右留点空，不然字顶着圆角 */
+.ui2 #panel .set-pick button:is([data-set-rate],[data-set-hud],[data-set-res],[data-set-fine]){box-sizing:border-box;padding:0 1.1rem;white-space:nowrap}
+
+/* 当前像素和帧率，设置里打开才有 */
+#meter{position:fixed;left:50%;top:.5rem;transform:translateX(-50%);z-index:40;padding:.5rem 1.2rem;border-radius:.5rem;background:#0b0f1ccc;color:#dfe8f5;font:700 1.25rem/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+#meter[hidden]{display:none}

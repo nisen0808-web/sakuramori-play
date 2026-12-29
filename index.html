@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html class="ui2" lang="zh-CN">
+<html class="ui2 ui3" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>樱守之里 3D 试玩版</title>
-<meta name="sakura:version" content="2026.12.26（c9bd568）">
+<meta name="sakura:version" content="2026.12.29（32bbf7e）">
 <meta name="sakura:feedback" content="https://github.com/nisen0808-web/sakuramori-play/issues/new">
 <meta name="sakura:credits" content="credits.html">
 <link rel="manifest" href="app/manifest.webmanifest">
@@ -23,11 +23,11 @@ addEventListener('error',function(e){if(!window.__sakura&&e.message)sakuraFail('
   try{var g=document.createElement('canvas').getContext('webgl2');if(!g)throw 0;var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){sakuraFail('浏览器没有开启 3D 加速（WebGL 2），打不开游戏。请换个浏览器，或在浏览器设置里打开硬件加速')}
 })();
 </script>
-<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=c9bd568" } }</script>
-<link rel="modulepreload" href="lib/three.module.js?v=c9bd568">
-<link rel="modulepreload" href="js/game.js?v=c9bd568">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=32bbf7e" } }</script>
+<link rel="modulepreload" href="lib/three.module.js?v=32bbf7e">
+<link rel="modulepreload" href="js/game.js?v=32bbf7e">
 <link rel="icon" type="image/png" href="assets/icons/ui-shrine.png">
-<meta name="description" content="一款日式塔防加动作 RPG 的 3D 网页试玩版。开局选定灯、影丸、葵或弁丸一位守人，白天采集建村，任意墙段装门，夜里守住樱守碑。对空靠弓櫓、冰灯笼、雷鼓台和箭楼。类似手游的塔防 ARPG。">
+<meta name="description" content="一款日式塔防加动作 RPG 的 3D 网页试玩版。从灯、影丸、葵、弁丸、山吹和朔六位守人中选择一位，白天采集建村，任意墙段装门，夜里守住樱守碑。对空靠弓櫓、冰灯笼、雷鼓台和箭楼。类似手游的塔防 ARPG。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Laila:wght@600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -94,14 +94,20 @@ body.touch .title-keys{display:none}
 body:not(.touch) .title-touch{display:none}
 @keyframes tuthl{0%,100%{box-shadow:0 0 0 2px #ffd84a,0 0 10px 2px #ffd84a88}50%{box-shadow:0 0 0 4px #fff3b8,0 0 26px 8px #ffd84acc}}
 </style>
-<link rel="stylesheet" href="css/ui2.css?v=c9bd568">
-<link rel="stylesheet" href="css/motion.css?v=c9bd568">
-<link rel="stylesheet" href="css/screen.css?v=c9bd568">
+<link rel="stylesheet" href="css/ui2.css?v=32bbf7e">
+<link rel="stylesheet" href="css/guard.css?v=32bbf7e">
+<link rel="stylesheet" href="css/motion.css?v=32bbf7e">
+<link rel="stylesheet" href="css/avatar.css?v=32bbf7e">
+<link rel="stylesheet" href="css/show.css?v=32bbf7e">
+<link rel="stylesheet" href="css/ui3.css?v=32bbf7e">
+<link rel="stylesheet" href="css/screen.css?v=32bbf7e">
+<link rel="stylesheet" href="css/desk.css?v=32bbf7e">
 </head>
 <body>
 <div id="view"></div>
 <canvas id="fx"></canvas>
 
+<div id="meter" data-raw hidden></div>
 <button id="full" data-gl="full" aria-label="全屏" hidden>全屏</button>
 <div id="title">
   <button id="title-set" data-gl="cog" aria-label="设置">设置</button>
@@ -110,7 +116,7 @@ body:not(.touch) .title-touch{display:none}
   <div id="load"><div id="load-bar"></div></div>
   <div id="load-txt">正在准备 3D 场景…</div>
   <div id="title-btns"><button id="b-new">开始</button><button id="b-cont">继续</button></div>
-  <div id="pick" hidden><h2>选一位守人</h2><div id="pick-cards"></div><p class="muted">每位守人只有一种职业，进了村就不能换。等级、装备、附魔都跟着这位守人走。</p><div id="pick-btns"><button id="pick-back">返回</button><button id="pick-go" disabled>就选 TA</button></div></div>
+  <div id="pick" hidden></div>
   <p class="muted title-keys"><span data-k="up">W</span><span data-k="left">A</span><span data-k="down">S</span><span data-k="right">D</span> 移动　<span data-k="attack">J</span> 攻击　<span data-k="jump">空格</span> 跳　<span data-k="interact">E</span> 交互　右键拖动转镜头　<span data-k="help">H</span> 查看全部按键</p>
   <p class="muted title-touch">左手摇杆移动，右手点按出招，拖空地转镜头</p>
   <p id="title-foot" hidden></p>
@@ -130,7 +136,8 @@ body:not(.touch) .title-touch{display:none}
 <div id="party" class="hud">
   <button class="mem" id="m-stele" data-menu="shrine"><span><b id="tree-txt">樱守碑</b><u id="tree"><i id="tree-fill"></i></u></span><img src="assets/icons/bld-stele.png" alt=""></button>
   <button id="vill" data-tip="村况与战报｜按 {{report}} 也能打开"></button>
-  <button class="mem" id="m-pet" data-menu="pet"><span><b>小豆 <em id="pet-lv"></em></b><small id="pet-mode"></small><u class="xp"><i id="pet-xp"></i></u></span><img src="assets/icons/pet-shiba.webp" alt=""></button>
+  <button class="mem" id="m-pet" data-menu="pet"><span><b><span id="pet-name">小豆</span> <em id="pet-lv"></em></b><small id="pet-mode"></small><u class="xp"><i id="pet-xp"></i></u><u class="xp php"><i id="pet-hp"></i></u></span><img src="assets/icons/pet-shiba.webp" alt=""></button>
+  <button class="mem" id="m-pet2" hidden data-menu="pet2"><span><b><span id="pet2-name"></span> <em id="pet2-lv"></em></b><small id="pet2-mode"></small><u class="xp"><i id="pet2-xp"></i></u><u class="xp php"><i id="pet2-hp"></i></u></span><img src="assets/icons/pet-shiba.webp" alt=""></button>
   <button id="goal-btn"><i class="bd" data-gl="moon"></i><span id="goal-txt">开始守夜</span><kbd class="cap" data-k="night">N</kbd></button>
 </div>
 <div id="nightres"></div>
@@ -150,13 +157,16 @@ body:not(.touch) .title-touch{display:none}
   <button data-menu="char" data-gl="gear" data-tip="装备｜{{gear}}" aria-label="装备"></button>
   <button data-menu="bag" data-gl="bag" data-tip="背包" aria-label="背包"></button>
   <button data-menu="skill" data-gl="skill" data-tip="技能" aria-label="技能"></button>
+  <button data-menu="guard" data-gl="spirit" data-tip="背后灵" aria-label="背后灵"></button>
   <button data-menu="req" data-gl="req" data-tip="委托" aria-label="委托"></button>
   <button data-menu="class" data-gl="book" data-tip="图鉴" aria-label="图鉴"></button>
   <button id="gear" data-gl="menu" data-tip="菜单｜Esc" aria-label="菜单（Esc）"></button>
 </nav>
 <div id="skills" class="hud">
   <button class="sk" id="atk" data-act="attack" aria-label="普攻 J"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="atk-cdt"></span><b class="nm" id="atk-name">普攻</b><span class="caps"><kbd class="cap" data-k="attack">J</kbd></span></button>
+  <button class="sk" id="charge" data-act="charge" data-tip="蓄力重击｜按住 {{charge}}，金光亮时松开" aria-label="蓄力重击"><span class="face2"><u></u><strong>蓄</strong></span><span class="caps"><kbd class="cap" data-k="charge">,</kbd></span></button>
   <button class="sk" id="jump" data-act="jump" aria-label="跳 空格"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="jump-cdt"></span><b class="nm" id="jump-name">跳</b><span class="caps"><kbd class="cap" data-k="jump">空格</kbd></span></button>
+  <button class="sk" id="guard" data-act="guardian" aria-label="背后灵 F"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="guard-cdt"></span><b class="nm" id="guard-name">背后灵</b><span class="heat"></span><span class="caps"><kbd class="cap" data-k="guardian">F</kbd></span></button>
   <button class="sk" id="defend" data-act="defend" aria-label="防御 L"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="defend-cdt"></span><b class="nm" id="defend-name">防御</b><span class="caps"><kbd class="cap" data-k="defend">L</kbd></span></button>
   <button class="sk" id="skill" data-act="skill" aria-label="技能 K"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="skill-cdt"></span><b class="nm" id="skill-name">技能</b><span class="caps"><kbd class="cap" data-k="skill">K</kbd></span></button>
   <button class="sk" id="skill2" data-act="skill2" aria-label="技能 I"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="skill2-cdt"></span><b class="nm" id="skill2-name">技能</b><span class="caps"><kbd class="cap" data-k="skill2">I</kbd></span></button>
@@ -166,7 +176,7 @@ body:not(.touch) .title-touch{display:none}
 <button id="use" class="hud" data-act="interact" data-gl="hand" aria-label="交互"></button>
 <div id="quick" class="hud"></div>
 <div id="petcmd" hidden><button data-pm="follow">跟随<kbd class="cap">1</kbd></button><button data-pm="stay">待命<kbd class="cap">2</kbd></button><button data-pm="attack">出击<kbd class="cap">3</kbd></button><button data-pm="gather">采集<kbd class="cap">4</kbd></button></div>
-<div id="combo"><b id="combo-n"></b><span id="combo-d"></span></div>
+<div id="combo"><b id="combo-n"></b><span id="combo-d"></span><em id="combat-cue"></em></div>
 <div id="bossbar"><div class="bport" id="boss-port"></div><div class="bmain"><div class="bname"><span id="boss-name"></span><span id="boss-res"></span><em id="boss-x"></em></div><div class="btrack" id="boss-track"><div class="blag" id="boss-lag"></div><div class="bfill" id="boss-fill"></div><span id="boss-hp"></span></div><div class="barmor" data-tag="护甲"><i id="boss-armor"></i></div></div></div>
 <div id="stick" class="hud"><div id="knob"></div></div>
 <div id="prompt"></div>
@@ -178,7 +188,8 @@ body:not(.touch) .title-touch{display:none}
 <div id="help"><div data-say>
   <h2>怎么玩</h2>
   <p><b>守村的一天</b>　白天不限时，去墙外砍树、采石、翻废屋，打来的钱、妖骨和经验先进钱袋，回樱守碑旁才入账，倒下会撒掉一半。血条下面那条细的是经验，「待入账」是还在钱袋里的，回碑旁入账就升级。每讨伐 10 只小怪必出一只小首领「赤鬼头目」，每 50 只必出一只大首领「酒吞童子」（灯、塔、村民、宠物打死的都算，左上角写着还差几只）。白天出来的在你附近的野地里，走近才动手；夜里出来的跟着那一波杀进来。打倒保底掉好装备和大量妖骨、玉钢。任意一段空墙位都能装门，村里至少留一扇门。准备好按 {{night}} 守夜。守住了天亮自动存档；樱守碑碎了可以按当前布防再守这一夜，或读清晨存档。</p>
-  <p><b>刀与身法</b>　点按或长按 {{attack}} 连攻三段，第三击能打断巨鬼蓄力。{{skill}}、{{skill2}} 各装一招职业技能，每个职业 4 招（1、2、4、5 级学会），在「技能」里换。防御只有一个键（{{defend+}}），不用卡时机：剑士按住挡、挡住一下接着按攻击是见切；忍者点一下翻滚，滚完下一刀必定会心；阴阳师点一下放符盾，替你挡一段伤害；僧兵按住金刚身，四面减伤、把身边的妖怪引过来。{{jump}}起跳，空中按 {{attack}} 转身空斩，能砍到天上盘旋的鸦天狗。道场习得返刀，食堂用餐强化攻击。对空还可以靠弓櫓、冰灯笼、雷鼓台和箭楼；大筒打不到天上。躲开红圈，石墙能挡翻墙鬼。</p>
+  <p><b>重击与追击</b>　按住 {{charge}} 或屏幕上的「蓄」，金光亮起再松手。满蓄重击能破防挑空，背靠城墙的妖怪被撞上墙时会露出破绽。也可防御时按住普攻，翻滚或施法结束后接蓄力。打中的普攻接技能，整套技能威力提升 25%。空斩命中再按普攻可使出落樱击。</p>
+  <p><b>刀与身法</b>　点按或长按 {{attack}} 连攻三段，第三击能打断巨鬼蓄力。{{skill}}、{{skill2}} 各装一招职业技能，每个职业 4 招（1、2、4、5 级学会），在「技能」里换。防御只有一个键（{{defend+}}），不用卡时机：修验者按住挡、挡住一下接着按攻击是见切；忍者点一下翻滚，滚完下一刀必定会心；阴阳师点一下放符盾，替你挡一段伤害；退魔师按住金刚身，四面减伤、把身边的妖怪引过来。{{jump}}起跳，空中按 {{attack}} 转身空斩，能砍到天上盘旋的鸦天狗。道场习得返刀，食堂用餐强化攻击。对空还可以靠弓櫓、冰灯笼、雷鼓台和箭楼；大筒打不到天上。躲开红圈，石墙能挡翻墙河童。</p>
   <p><b>每天出村</b>　清晨村外冒出三处地方，一天只来得及去两处，左上角「出村」写明报酬、能带路。端掉妖怪巢，今夜那个方向的妖怪少三成；救回被困的工匠，有空床就住下，还自带铺子；宝箱守得越严，装备越好。</p>
   <p><b>升级三选一</b>　第 1 夜开打前得到第一样，之后每升一级再得一样，整局有效。有强化可选时，右边会亮一枚金色的「强化待选」牌子，点它或按 {{boons}} 打开选择栏；打开时游戏暂停，不限时。不急的话先接着玩，次数会攒着。挑过的在「技能」里看。小首领掉「重抽」，大首领给一次更强的「极」。</p>
   <p><b>村民与救援</b>　酒馆招人，民居给床位。白天跟村民交谈、接委托。靠近倒地的村民按 {{interact}} 救助，医馆能集中救治，温泉能恢复状态。</p>
@@ -189,11 +200,12 @@ body:not(.touch) .title-touch{display:none}
   <p><b>装备和背包</b>　背包开局 30 格，身上穿的、木石和玉钢不占格，同类材料叠一格；建仓库每级多 10 格，货摊能加大背囊。格子满了，装备会留在地上，天亮由村民收进拾物箱。装备和材料只在货摊卖；强化、锻造、附魔、分解只在铁匠铺做。捡到稀世以上的东西，右边会弹一张卡，比身上强的可以直接换上。身上有 10 个位置：武器、头部、肩部、身上、手部、腰带、脚上、挂件、饰品、道具，每个位置三种样式，各有特长，写在装备说明里。同一套穿两件有加成，穿四件换一种打法，十个位置够凑两套四件。每把武器带一个特效，铁匠铺吃掉一把同款能精炼，特效更强，最高 5 阶。装备页右下能存两套搭配，点一下整套换上。每个职业有三种武器，打法不同，铁匠铺能把锻造的那把改打成别的样子。装在道具格的焙烙玉、烟玉、法螺贝按 {{tool}} 使用，用不完，用过要等一会儿。</p>
   <p><b>物理和忍术</b>　伤害只分两种：刀砍、弓箭、大筒是物理；忍术、符咒、狐火、冰灯笼、雷鼓台是忍术。妖怪挨了打，血条旁会标「物抗 / 忍抗 / 物弱 / 忍弱」，砍不动就换忍术。{{jutsu}} 放忍术，{{jutsuNext}} 换招，等级到了自动学会：火遁（1 级）、风遁（2 级，加速）、雷遁（3 级，追天上的）、土遁（4 级，减伤）、烟遁（5 级，让妖怪打空）。铁匠铺能给刀附魔（炎、雷、霜），每一刀追加一下忍术伤害。</p>
   <p><b>樱守碑</b>　按 {{interact}} 存档或升阶。第 2 天起，入夜前可以在这里立一个誓：自己把今晚弄难一点，守住了多拿强化。升阶能多建塔，也会立刻引来一波攻城。开局选定的守人不能换。</p>
-  <p><b>守人：</b>灯·剑士（居合、燕返、旋风斩、破军突）、影丸·忍者（影走、苦无雨、旋风踢、影分身）、葵·阴阳师（狐火、五芒封印、回春符、落雷符）、弁丸·僧兵（震地、旋棍、铁山靠、狮子吼）。开局选定一位，职业不能换，等级、装备、附魔都跟着这位守人走。</p>
+  <p><b>背后灵</b>　开局送一位，按 {{guardian}} 叫到背后，再按收回。叫出来先花 10 点蓝条，之后每秒扣 2.5，这期间蓝条不自己回，它收掉一只妖怪还回 6 点。你在打谁它就跟着打谁，扑出去时挨的打有一半算在你身上，被首领的大招打中会散掉，要等一会儿才能再叫。每个角色带一位，白天在「背后灵」里换。新的靠拆灵卡：货摊每天卖 5 张，妖怪偶尔会掉。</p>
+  <p><b>守人：</b>灯·修验者（居合、燕返、旋风斩、破军突）、影丸·忍者（影走、苦无雨、旋风踢、影分身）、葵·阴阳师（狐火、五芒封印、回春符、落雷符）、弁丸·退魔师（震地、旋棍、铁山靠、狮子吼）。开局选定一位，职业不能换，等级、装备、附魔都跟着这位守人走。</p>
   <p><b>夜相：</b>第 4 夜满月、第 8 夜雷雨。第 6、7、9 夜是浓雾、血月、鸦群，先后每局不同。白天就会预告，场面也会跟着变。</p>
   <p><b>操作：</b>{{up}} {{left}} {{down}} {{right}} 移动（方向跟着镜头），{{attack+}}连斩（第三下最重；上一刀命中后马上接下一刀，伤害更高），{{skill}}、{{skill2}} 两招技能（普攻命中后按可以直接取消收招接技能），{{defend+}}防御，{{quick1}}、{{quick2}} 吃东西，{{tool}} 用道具，{{jump}}跳（空中按 {{attack}} 空斩），{{jutsu}} 忍术、{{jutsuNext}} 换招，{{ultimate}} 奥义（攒满后），{{heavy}} 吃团子，{{interact}} 交互，{{gear}} 角色。这些键和鼠标右键放哪一招，都能在「设置」的「键位和鼠标右键」里改。镜头：右键或中键拖动转（左右拖转方向、上下拖调俯仰），{{camL}}、{{camR}} 也能左右转，滚轮缩放，点小地图旁的罗盘或中键单击回正（俯仰一起回正）。点一下关闭。</p>
 </div></div>
 
-<script type="module" src="js/game.js?v=c9bd568" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
+<script type="module" src="js/game.js?v=32bbf7e" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
 </body>
 </html>

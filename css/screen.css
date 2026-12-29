@@ -12,7 +12,7 @@
  #view,#fx,#cutin,#hurt,.ui2 #veil,body.treelow::after{inset:calc(var(--st)*-1) calc(var(--sr)*-1) calc(var(--sb)*-1) calc(var(--sl)*-1)}
  #fx{width:var(--W);height:var(--H)}
  /* 全屏页：底图铺满，里面的东西仍在安全边以内（里面都是按内框摆的，用透明边框让出来） */
- .ui2 :is(#title,#panel,#help,.full){inset:calc(var(--st)*-1) calc(var(--sr)*-1) calc(var(--sb)*-1) calc(var(--sl)*-1);border:0 solid #0000;border-width:var(--st) var(--sr) var(--sb) var(--sl);background-origin:border-box!important}
+ .ui2 :is(#title,#panel,#help,body>.full){inset:calc(var(--st)*-1) calc(var(--sr)*-1) calc(var(--sb)*-1) calc(var(--sl)*-1);border:0 solid #0000;border-width:var(--st) var(--sr) var(--sb) var(--sl);background-origin:border-box!important}
  .ui2 .sky2{inset:calc(var(--st)*-1) calc(var(--sr)*-1) calc(var(--sb)*-1) calc(var(--sl)*-1)!important}
  .ui2 :is(#dialog,#buildbar){left:calc(var(--sl)*-1);right:calc(var(--sr)*-1);bottom:calc(var(--sb)*-1);border:0 solid #0000;border-width:0 var(--sr) var(--sb) var(--sl);background-origin:border-box}
  .ui2 #panel.side::before{top:calc(var(--st)*-1);right:calc(var(--sr)*-1);bottom:calc(var(--sb)*-1);width:calc(56rem + var(--sr))}

@@ -18,4 +18,4 @@
 
 ## 说明
 
-当前版本：2026.12.26（c9bd568）。这里只有打包好的游戏，没有源码。素材和许可见 [credits.html](https://nisen0808-web.github.io/sakuramori-play/credits.html)。游戏内容归作者所有，只供试玩，没有授权转载、改作或商用。
+当前版本：2026.12.29（32bbf7e）。这里只有打包好的游戏，没有源码。素材和许可见 [credits.html](https://nisen0808-web.github.io/sakuramori-play/credits.html)。游戏内容归作者所有，只供试玩，没有授权转载、改作或商用。
