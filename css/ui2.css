@@ -196,6 +196,12 @@ html.ui2{font-size:min(calc(calc(var(--vw)*100)/144),calc(calc(var(--vh)*100)/81
 .ui2 #combo.with-cue{transition-duration:.06s}
 .ui2 #combo:not(.on) :is(#combo-d,#combo-n),.ui2 #combat-cue:empty{display:none}
 .ui2 #combat-cue{display:block;width:max-content;max-width:calc(var(--vw)*31);margin:.45rem 0 0 auto;padding:.44rem .8rem;border-left:.32rem solid #ffcf7c;color:#ffdfa4;background:linear-gradient(100deg,#182338f5,#101827db);border-radius:.15rem .6rem .6rem .15rem;font:700 1.55rem/1.25 var(--sans);text-shadow:0 .12rem .18rem #060a10}
+.ui2 :is(#combat-cue,#atk)[data-chain="2"]{--chain-tone:#7ef6ec}
+.ui2 :is(#combat-cue,#atk)[data-chain="3"]{--chain-tone:#ffcf68}
+.ui2 #combat-cue:is([data-chain="2"],[data-chain="3"]){position:relative;border-left-color:var(--chain-tone);color:var(--chain-tone);padding-bottom:.68rem}
+.ui2 #combat-cue:is([data-chain="2"],[data-chain="3"])::after{content:"";position:absolute;left:0;bottom:0;width:var(--chain-left);height:.32rem;background:var(--chain-tone);border-radius:0 .3rem .3rem 0}
+.ui2 body.touch #atk:is([data-chain="2"],[data-chain="3"])::after{content:"";pointer-events:none;position:absolute;inset:-.54rem;border-radius:50%;background:conic-gradient(var(--chain-tone) var(--chain-left),#14233399 0);mask:radial-gradient(closest-side,transparent 91%,#000 93%)}
+.ui2 #combat-cue[data-chain="cool"]{color:#c4ceda;border-left-color:#8b9db8;font-size:1.32rem}
 .ui2 #combo.on.pop b{animation:combopop .16s}.ui2 #combo b{display:block;font:700 4.6rem/1 var(--fig);background:linear-gradient(#fff,#ffd97a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .2rem .4rem #0009)}.ui2 #combo small{font:700 1.6rem/1 var(--sans)}.ui2 #combo span{font:700 1.4rem/1.6 var(--sans);text-shadow:0 0 .3rem #000}.ui2 body:has(.msg) #combo{top:auto;bottom:23rem}
 /* 连斩：砍倒的只数。平时是一枚斜写的大数字，过一档盖一个名字，底下一道细光是还剩多久 */
 .ui2 #slay{position:fixed;left:3.6rem;top:38%;width:max-content;padding:0 .2rem .9rem;color:#fff;pointer-events:none;z-index:4;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s;font-family:var(--serif);--c:#ffe6ee;--h:#ff8fb4;transform-origin:0 60%}
