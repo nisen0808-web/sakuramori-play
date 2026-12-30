@@ -32,6 +32,17 @@ html.ui3{
  .ui3 #party .mem{flex:1;flex-direction:row-reverse;justify-content:flex-end;gap:.9rem;height:5.6rem;padding:0 1rem 0 .6rem;border-radius:.6rem;background:var(--lac);box-shadow:var(--rim);text-align:left}.ui3 #party .mem:hover{box-shadow:inset 0 0 0 .15rem var(--gilt)}
  .ui3 .mem img{width:4.4rem;height:4.4rem;border-radius:.4rem;box-shadow:0 0 0 .1rem #d9b97a66}.ui3 .mem span{min-width:0}.ui3 .mem>span{flex:1;text-align:left}.ui3 .mem b{font-size:1.65rem;text-shadow:none}.ui3 .mem u,.ui3 body.night #m-stele u{width:100%;height:.7rem;border-radius:.2rem;background:#05070fcc}.ui3 .mem u i{border-radius:.2rem}.ui3 .mem small{display:none}.ui3 .mem u.xp{height:.4rem}
  .ui3 #vill{order:5;border-radius:.4rem;background:#a8351fe6}
+ /* 名字永远横着一行。破口牌子出来时三样挤一行，按字数分宽、字小一点；巫带两只宠物时石碑单独一行、两只并排在下面，每张矮一点，目标往下让（检查 tools/shot/party-duo-check.mjs） */
+ .ui3 #party .mem b,.ui3 #vill{white-space:nowrap}
+ .ui3 #party:not(.duo):has(#vill:not(:empty)) .mem{flex:auto;gap:.7rem;padding:0 .7rem 0 .5rem}.ui3 #party:not(.duo):has(#vill:not(:empty)) .mem b{font-size:1.5rem}.ui3 #party #vill{padding:.4rem .7rem}
+ .ui3 #party.duo{gap:.6rem}.ui3 #party.duo .mem{order:3;flex:1 1 40%;box-sizing:border-box;height:4.6rem}.ui3 #party.duo #m-stele{order:1;flex-basis:60%}.ui3 #party.duo #vill{order:2;padding:.4rem 1rem}.ui3 #party.duo .mem img{width:3.4rem;height:3.4rem}.ui3 #party.duo .mem u{margin-top:.5rem}.ui3 #party.duo .mem u.xp{margin-top:.4rem}.ui3 #party.duo .mem u.xp.php{margin-top:.2rem}
+ .ui3 body:not(.dungeon){
+   --task-top:max(21.2rem,calc(var(--party-end,0px) + .8rem));
+   --slay-top:calc(var(--task-top) + max(9rem,var(--task-height,0px) + .8rem));
+ }
+ .ui3 body:not(.dungeon) #activity{top:var(--task-top)}
+ .ui3 body:not(.dungeon) #slay{top:var(--slay-top)}
+ .ui3 body:not(.dungeon) #crew{top:calc(var(--slay-top) + max(7.2rem,var(--slay-height,0px) + .6rem))}
  /* 目标 */
  .ui3 #activity{left:2.4rem;top:21.2rem;width:39rem;padding:1.1rem 1.4rem 1.2rem;border-radius:.6rem;background:var(--lac);box-shadow:var(--rim)}.ui3 #activity::before{content:none}.ui3 #activity:not(:has(li,.tut:not([hidden]),#act-req:not([hidden]))){display:none}
  .ui3 .goal{padding-bottom:.7rem;border-image:linear-gradient(90deg,#d9b97a80,#0000) 1}.ui3 .goal b{font-size:1.8rem;color:var(--ink);text-shadow:none}.ui3 .goal small{margin-left:auto;color:var(--gilt)}.ui3 #activity .more,.ui3 .tut p,.ui3 #act-req{margin-top:.7rem;margin-left:3.4rem;color:#d2cbbd;font-size:1.6rem;text-shadow:none}
@@ -112,6 +123,7 @@ html.ui3{--gold:#e0bd7a}
  .ui3 #msgs{left:1.2rem;top:21.4rem;width:33rem}.ui3 .msg,.ui3 .msg.warn,.ui3 .msg.prize{width:100%;box-sizing:border-box;padding:.5rem 1rem;border-radius:.5rem;background:var(--lac);box-shadow:var(--rim)}.ui3 .msg.warn{box-shadow:inset .4rem 0 0 var(--shu),var(--rim)}
  .ui3 #minimap{left:35.6rem;top:1.6rem;box-shadow:0 0 0 .15rem var(--gilt),0 0 0 .5rem #0b0e1ae6}.ui3 #compass{left:40.1rem;top:.7rem;border-radius:.4rem;background:var(--shu);box-shadow:0 0 0 .1rem #ffd9b0}
  .ui3 #dock{right:1.2rem;top:1rem;gap:.6rem;padding:.6rem;border-radius:.8rem;background:var(--lac);box-shadow:var(--rim)}.ui3 #dock button{width:4.8rem;height:4.8rem;border-radius:.5rem;background:#0b0e1a var(--pic,none) center/130% no-repeat;box-shadow:0 0 0 .1rem #d9b97a66}.ui3 #boonchip em{background:var(--shu)}
+ .ui3 #party .mem b{white-space:nowrap}.ui3 #party.duo :is(#m-pet,#m-pet2){width:13.6rem}.ui3 #party.duo .mem u.xp{width:100%} /* 巫的第二只宠物排到技能键旁边，窄一点才不被盖住 */
  .ui3 #party{right:1.2rem;top:8rem;gap:.6rem}.ui3 #party .mem{width:16rem;box-sizing:border-box;flex-direction:row-reverse;justify-content:flex-end;gap:.7rem;padding:.5rem .8rem .5rem .5rem;border-radius:.6rem;background:var(--lac);box-shadow:var(--rim);text-align:left}.ui3 .mem>span{flex:1;min-width:0;text-align:left}.ui3 .mem b{font-size:1.4rem;text-shadow:none}.ui3 .mem u,.ui3 body.night #m-stele u{width:100%;border-radius:.2rem}.ui3 .mem img{border-radius:.4rem;box-shadow:0 0 0 .1rem #d9b97a66}
  .ui3 #party #goal-btn{right:29.8rem;top:1.2rem;height:4.8rem;padding:0 1.8rem 0 1rem;border-radius:.6rem;background:var(--kin);box-shadow:inset 0 0 0 .1rem #fff3c9,0 .4rem 1.2rem #05070f80;color:#3b2408;font:900 1.7rem/1 var(--serif);letter-spacing:.06em;text-shadow:none}.ui3 #goal-btn .bd{width:2.2rem;height:2.2rem;background:none;box-shadow:none;color:#5a3608;font-size:2rem}
  .ui3 .sk .face2{background-color:#0b0e1a;box-shadow:0 0 0 .18rem var(--gilt),0 0 0 .5rem #0b0e1a80}.ui3 .sk::before{content:none}.ui3 .sk:not(.art):not(.empty) .face2{background:radial-gradient(circle at 50% 30%,#3b4568,#12162a)}.ui3 body.touch .sk .rl{color:#ffe6ae}
@@ -160,3 +172,21 @@ html.ui3{--gold:#e0bd7a}
 #panel .valley-rows button{flex:0 0 auto;max-width:145px;background:#34394b}
 #panel .valley-rows button[aria-pressed=true]{color:#12261e;background:#9ce0c6}
 @media(max-width:620px){#panel .valley-sheet section{padding:11px}#panel .valley-sheet button{min-height:43px}}
+
+.ui3 .repair-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}
+.ui3 .repair-line .watch-line{grid-row:span 2;min-width:0}
+.ui3 .repair-line small{text-align:center;color:var(--gilt)}
+.ui3 .repair-line button[data-repair-priority]{min-height:38px}
+.ui3 .repair-line button[aria-pressed=true]{background:var(--kin)}
+
+/* 战报里两种护阵并排，波次按钮按空间换行。 */
+.ui2 [data-wave-drill]>[aria-label="推演布防"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ui2 [data-wave-drill]>[aria-label="选择实战波次"]{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));margin-bottom:.8rem}
+.ui2 [data-wave-drill] [data-sim-wave]{text-align:center;padding:.75rem}
+.ui2 [data-wave-drill] [data-sim-out]{line-height:1.65;text-wrap:pretty}
+.ui2 #cmdbar{flex-wrap:wrap;justify-content:center;box-sizing:border-box}
+@media(pointer:coarse),(max-width:900px){
+ .ui2 #cmdbar{gap:.55rem;max-width:calc(var(--vw)*94)}
+ .ui2 #cmdbar button{padding-inline:1.15rem}
+ .ui2 #cmdbar #cmd-sel{font-size:1.35rem}
+}

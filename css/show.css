@@ -9,6 +9,10 @@ body.showing > :not(#view):not(#bossshow){opacity:0!important;pointer-events:non
 #bossshow.nobori{--hot:#c4fbe63d;--deep:#0b4650a8;--pale:#ecfff6;--rip:#74dabb}
 #bossshow.plate{--hot:#ffd58a2e;--deep:#2a1606a0;--pale:#ffedc4;--rip:#e0a34e}
 #bossshow.ember{--hot:#ffb45a3d;--deep:#2a1450a8;--pale:#ffe6bc;--rip:#ff9a3c}
+#bossshow.storm{--hot:#86aeff3a;--deep:#040a1ec0;--pale:#dbe7ff;--rip:#a9caff}
+#bossshow.roll{--hot:#ff7a2a3a;--deep:#0a0a18b8;--pale:#ffe2b8;--rip:#ffb066}
+#bossshow.pile{--hot:#dcebff40;--deep:#16264ca8;--pale:#f6fbff;--rip:#c8dcf6}
+#bossshow.brand{--hot:#ff6a1a4a;--deep:#2a0806b8;--pale:#ffe0a8;--rip:#ff5a1c}
 #bossshow.maple{--hot:#ff8a3a42;--deep:#5a1034a8;--pale:#ffdcb8;--rip:#ff5a2a}
 #bossshow.rime{--hot:#cfeaff40;--deep:#1c3f86a8;--pale:#eef8ff;--rip:#9ccfff}
 /* 切镜头那一下：很快黑一下，遮住换景 */
@@ -99,7 +103,7 @@ body.showing > :not(#view):not(#bossshow){opacity:0!important;pointer-events:non
 .rime .bs-name p{color:#e6f4ff}
 #bossshow.rime.name .bs-film>:is(video,img){animation:none}
 .rime .bs-say{left:calc(var(--vw)*50 + var(--vh)*50)} /* 她一身白，正中的字会压在衣服上看不清：挪到右边水面上 */
-#bossshow.brief:is(.rock,.rime,.nobori,.plate,.ember,.maple) .bs-name{zoom:1;scale:.82}
+#bossshow.brief:is(.rock,.rime,.nobori,.plate,.ember,.maple,.storm,.roll,.pile,.brand) .bs-name{zoom:1;scale:.82}
 /* 河童大将：相扑场外插的那种长旗，从画面顶上一抖放下来，深青布、米白粗字、两道金边，放完轻轻晃两下 */
 .nobori .bs-name{left:calc(var(--vw)*50 + var(--vh)*71.5);top:0;width:calc(var(--vh)*18.5);height:calc(var(--vh)*80);margin-left:calc(var(--vh)*-9.25);transform:none;transform-origin:50% 0;box-sizing:border-box;padding-top:calc(var(--st) + var(--vh)*5);flex-direction:column;align-items:center;gap:calc(var(--vh)*1.6)}
 .nobori .bs-name::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - var(--vh)*4.2),0 100%);background:
@@ -205,3 +209,60 @@ body.showing > :not(#view):not(#bossshow){opacity:0!important;pointer-events:non
 .maple .bs-name p{position:absolute;left:calc(var(--vh)*29.5);top:calc(var(--vh)*2.6);margin:0;writing-mode:horizontal-tb;white-space:nowrap;font-size:calc(var(--vh)*3.5);line-height:1.2;letter-spacing:.24em;color:#ffe9c6}
 #bossshow.maple.name .bs-film>:is(video,img){animation:none}
 .maple .bs-film.std>*{object-position:50% 0}
+/* 牛鬼：写在右边的雷云里，像牛角磨出来的字，跟着那道雷闪两下才亮定；底下一道折着走的电光 */
+.storm .bs-name{left:calc(var(--vw)*50 + var(--vh)*20);top:calc(var(--vh)*6);width:calc(var(--vh)*60);height:calc(var(--vh)*42);transform:none;transform-origin:20% 40%;display:block}
+.storm .bs-name h2{display:flex;flex-direction:row;font-size:calc(var(--vh)*26);line-height:1.04;letter-spacing:.02em;transform:skewX(-6deg)}
+.storm .bs-name h2 span{filter:drop-shadow(0 .028em 0 #4a3a22) drop-shadow(0 .06em .04em #02050ef0) drop-shadow(0 0 .16em #7fa8ffa0)}
+.storm .bs-name h2 b{padding:.04em;margin:-.04em;background:linear-gradient(168deg,#fff 12%,#fbf1d6 34%,#dcc592 56%,#a98a55 78%,#6e5432 94%);-webkit-background-clip:text;background-clip:text}
+.storm .bs-name i{position:absolute;left:calc(var(--vh)*-3);top:calc(var(--vh)*27);width:calc(var(--vh)*61);height:calc(var(--vh)*5);margin:0;background:linear-gradient(90deg,#cfe0ff00,#fff 12%,#e6efff 60%,#8fb4ff00);clip-path:polygon(0 46%,14% 30%,17% 58%,33% 22%,37% 52%,55% 34%,58% 74%,76% 44%,80% 66%,100% 52%,80% 74%,75% 55%,57% 88%,53% 46%,36% 66%,32% 36%,16% 72%,13% 40%)}
+.storm .bs-name p{position:absolute;left:calc(var(--vh)*2);top:calc(var(--vh)*33);margin:0;writing-mode:horizontal-tb;white-space:nowrap;font-size:calc(var(--vh)*3.7);line-height:1.2;letter-spacing:.3em;color:#e2ebff}
+#bossshow.storm.name h2 b{animation:bsstorm .62s linear calc(var(--i)*.09s) both}
+#bossshow.storm.name .bs-name i{animation:bsbolt .5s cubic-bezier(.2,.7,.2,1) .26s both}
+@keyframes bsstorm{0%,13%{opacity:0}14%{opacity:1;filter:brightness(5) blur(.02em)}24%{opacity:.12;filter:brightness(1.6)}40%{opacity:.12}42%{opacity:1;filter:brightness(4.2)}100%{opacity:1;filter:none}}
+@keyframes bsbolt{0%{transform:scaleX(0);transform-origin:0 50%;filter:brightness(3)}45%{transform:none;transform-origin:0 50%;filter:brightness(2.2)}60%{opacity:.35}75%{opacity:1}100%{transform:none;filter:none}}
+#bossshow.storm.name .bs-film>:is(video,img){animation:none}
+.storm .bs-film.std>*{object-position:50% 0}
+/* 轮入道：三个字像车轮一样从右边滚进来，一个接一个刹住；底下是车辙，还烧着 */
+.roll .bs-name{left:calc(var(--vw)*50 + var(--vh)*27);top:calc(var(--vh)*7);width:calc(var(--vh)*58);height:calc(var(--vh)*36);transform:none;transform-origin:20% 30%;display:block}
+.roll .bs-name h2{display:flex;flex-direction:row;font-size:calc(var(--vh)*18.4);line-height:1.04;letter-spacing:.01em}
+.roll .bs-name h2 span{filter:drop-shadow(0 .035em 0 #3a1508) drop-shadow(0 .07em .05em #0a0408f0) drop-shadow(0 0 .2em #ff6a1a90)}
+.roll .bs-name h2 b{padding:.04em;margin:-.04em;background:linear-gradient(176deg,#fff8e2 16%,#ffd98a 40%,#ff9a3c 62%,#d9481a 82%,#7a1f0c 96%);-webkit-background-clip:text;background-clip:text}
+.roll .bs-name i{position:absolute;left:calc(var(--vh)*-2);top:calc(var(--vh)*20.6);width:calc(var(--vh)*59);height:calc(var(--vh)*1.7);margin:0;border-radius:9em;background:linear-gradient(90deg,#fff3c8,#ffc45a 30%,#ff7a24 64%,#ff4a1000);-webkit-mask:repeating-linear-gradient(100deg,#000 0 1.7em,#0000 1.7em 1.95em);mask:repeating-linear-gradient(100deg,#000 0 1.7em,#0000 1.7em 1.95em);filter:drop-shadow(0 0 .5em #ff7a2ab0);transform-origin:100% 50%}
+.roll .bs-name p{position:absolute;left:calc(var(--vh)*1);top:calc(var(--vh)*25);margin:0;writing-mode:horizontal-tb;white-space:nowrap;font-size:calc(var(--vh)*3.7);line-height:1.2;letter-spacing:.3em;color:#ffe9cc}
+#bossshow.roll.name h2 b{animation:bsroll .66s cubic-bezier(.16,.84,.3,1) calc(var(--i)*.13s) both}
+#bossshow.roll.name .bs-name i{animation:bstrack .7s cubic-bezier(.2,.8,.3,1) .05s both}
+@keyframes bsroll{0%{opacity:0;transform:translateX(3.4em) rotate(560deg)}12%{opacity:1}72%{transform:translateX(-.1em) rotate(-9deg)}100%{opacity:1;transform:none}}
+@keyframes bstrack{0%{transform:scaleX(0);filter:brightness(2.4)}70%{transform:none}100%{transform:none}}
+#bossshow.roll.name .bs-film>:is(video,img){animation:none}
+.roll .bs-film.std>*{object-position:50% 0}
+/* 雪大入道：四个字从地上一节一节往上长，越长越高，长到顶晃一晃；深蓝的字，边上压着厚厚一圈雪，头上雪最厚 */
+.pile .bs-name{left:min(calc(var(--vw)*50 + var(--vh)*86),calc(var(--vw)*100 - var(--vh)*37));top:calc(var(--vh)*5);height:calc(var(--vh)*82);transform:none;transform-origin:50% 100%;gap:calc(var(--vh)*2.4)}
+.pile .bs-name h2{font-size:calc(var(--vh)*19);line-height:1.06;transform-origin:50% 100%}
+.pile .bs-name h2 span{filter:drop-shadow(.022em 0 0 #fff) drop-shadow(-.022em 0 0 #fff) drop-shadow(0 .018em 0 #dfeaf8) drop-shadow(0 -.042em 0 #fff) drop-shadow(0 .05em .05em #0b1836d0)}
+.pile .bs-name h2 b{padding:.04em;margin:-.04em;-webkit-mask:none;mask:none;background:linear-gradient(174deg,#3f6cc4 12%,#234893 42%,#152f6e 70%,#0c1c49 94%);-webkit-background-clip:text;background-clip:text}
+.pile .bs-name i{display:none}
+.pile .bs-name p{color:#f4f9ff;margin-top:calc(var(--vh)*3);text-shadow:0 0 .3em #0b1836,0 0 .7em #0b1836,0 .1em .2em #0b1836}
+#bossshow.pile.name h2 b{animation:none}
+#bossshow.pile.name h2{animation:bsgrow 1.05s linear both}
+@keyframes bsgrow{0%{transform:scale(1.16,0);clip-path:inset(-20% -40% -5% -40%);animation-timing-function:cubic-bezier(.3,0,.3,1)}22%{transform:scale(1.1,.27);animation-timing-function:cubic-bezier(.5,0,.3,1)}44%{transform:scale(1.06,.53);animation-timing-function:cubic-bezier(.5,0,.3,1)}66%{transform:scale(1.03,.79);animation-timing-function:cubic-bezier(.5,0,.3,1)}84%{transform:scale(.965,1.07);animation-timing-function:ease-in-out}93%{transform:scale(1.012,.985)}100%{transform:none}}
+#bossshow.pile.name .bs-name p{animation:bssub .4s ease .8s both}
+#bossshow.pile.name .bs-film>:is(video,img){animation:none}
+.pile .bs-say{bottom:calc(var(--sb) + var(--vh)*2.6)} /* 凑近时嘴在画面下边，字幕放到嘴下面 */
+.pile .bs-film.std>*{object-position:50% 0}
+.pile .bs-film.still>img{object-position:67% 0}
+/* 赤鬼：两个大字一高一低，烧得发白砸上来，砸一下亮一下，慢慢凉成火红，字后头烙出一片焦黑；称号竖着写在低的那个字左边 */
+.brand .bs-name{left:max(calc(var(--vw)*50 - var(--vh)*121),calc(var(--vh)*5));top:calc(var(--vh)*11);width:calc(var(--vh)*58);height:calc(var(--vh)*66);margin:0;transform:none;display:block}
+.brand .bs-name::before{content:"";position:absolute;inset:calc(var(--vh)*-12);z-index:-1;background:radial-gradient(closest-side,#0a0302e0,#0a0302b0 45%,#0a030200);opacity:0}
+.brand .bs-word,.brand .bs-name h2{position:absolute;inset:0;margin:0;display:block}
+.brand .bs-name h2{font-size:calc(var(--vh)*33);line-height:1}
+.brand .bs-name h2 span{position:absolute;left:0;top:0;rotate:-5deg;filter:drop-shadow(0 .02em 0 #3a0a04) drop-shadow(0 .045em .02em #120302) drop-shadow(0 0 .12em #ff4a10a0)}
+.brand .bs-name h2 span:nth-child(2){left:auto;right:0;top:auto;bottom:0;rotate:4deg}
+.brand .bs-name h2 b{display:block;-webkit-mask:none;mask:none;background:linear-gradient(170deg,#fffbe6 14%,#ffe08a 36%,#ff9a30 58%,#ea3d10 78%,#8a1608 96%);-webkit-background-clip:text;background-clip:text}
+.brand .bs-name i{display:none}
+.brand .bs-name p{position:absolute;left:calc(var(--vh)*6);bottom:0;margin:0;font-size:calc(var(--vh)*3.5);line-height:1.2;letter-spacing:.24em;color:#ffe6c4;text-shadow:0 0 .3em #120302,0 0 .8em #120302}
+#bossshow.brand.name .bs-name::before{animation:bsveil .2s ease .06s both}
+#bossshow.brand.name h2 b{animation:bsbrand 1.2s linear calc(var(--i)*.24s) both}
+#bossshow.brand.name .bs-name p{animation:bssub .4s ease .62s both}
+@keyframes bsbrand{0%{opacity:0;transform:scale(2.5) rotate(9deg);filter:brightness(4) saturate(.3);animation-timing-function:cubic-bezier(.6,0,1,.7)}13%{opacity:1;transform:scale(.93);filter:brightness(4) saturate(.2)}19%{transform:scale(1.035)}26%{transform:none}38%{filter:brightness(2.3) saturate(.7)}100%{opacity:1;transform:none;filter:none}}
+#bossshow.brand.name .bs-film>:is(video,img){animation:none}
+.brand .bs-film.still>img{object-position:36% 0}

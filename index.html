@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>樱守之里 3D 试玩版</title>
-<meta name="sakura:version" content="2026.12.29（5d0d00a）">
+<meta name="sakura:version" content="2026.12.30（271d4c2）">
 <meta name="sakura:feedback" content="https://github.com/nisen0808-web/sakuramori-play/issues/new">
 <meta name="sakura:credits" content="credits.html">
 <link rel="manifest" href="app/manifest.webmanifest">
@@ -23,9 +23,9 @@ addEventListener('error',function(e){if(!window.__sakura&&e.message)sakuraFail('
   try{var g=document.createElement('canvas').getContext('webgl2');if(!g)throw 0;var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){sakuraFail('浏览器没有开启 3D 加速（WebGL 2），打不开游戏。请换个浏览器，或在浏览器设置里打开硬件加速')}
 })();
 </script>
-<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=5d0d00a" } }</script>
-<link rel="modulepreload" href="lib/three.module.js?v=5d0d00a">
-<link rel="modulepreload" href="js/game.js?v=5d0d00a">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=271d4c2" } }</script>
+<link rel="modulepreload" href="lib/three.module.js?v=271d4c2">
+<link rel="modulepreload" href="js/game.js?v=271d4c2">
 <link rel="icon" type="image/png" href="assets/icons/ui-shrine.png">
 <meta name="description" content="一款日式塔防加动作 RPG 的 3D 网页试玩版。从灯、影丸、葵、弁丸、山吹和朔六位守人中选择一位，白天采集建村，任意墙段装门，夜里守住樱守碑。对空靠弓櫓、冰灯笼、雷鼓台和箭楼。类似手游的塔防 ARPG。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,14 +94,16 @@ body.touch .title-keys{display:none}
 body:not(.touch) .title-touch{display:none}
 @keyframes tuthl{0%,100%{box-shadow:0 0 0 2px #ffd84a,0 0 10px 2px #ffd84a88}50%{box-shadow:0 0 0 4px #fff3b8,0 0 26px 8px #ffd84acc}}
 </style>
-<link rel="stylesheet" href="css/ui2.css?v=5d0d00a">
-<link rel="stylesheet" href="css/guard.css?v=5d0d00a">
-<link rel="stylesheet" href="css/motion.css?v=5d0d00a">
-<link rel="stylesheet" href="css/avatar.css?v=5d0d00a">
-<link rel="stylesheet" href="css/show.css?v=5d0d00a">
-<link rel="stylesheet" href="css/ui3.css?v=5d0d00a">
-<link rel="stylesheet" href="css/screen.css?v=5d0d00a">
-<link rel="stylesheet" href="css/desk.css?v=5d0d00a">
+<link rel="stylesheet" href="css/ui2.css?v=271d4c2">
+<link rel="stylesheet" href="css/guard.css?v=271d4c2">
+<link rel="stylesheet" href="css/motion.css?v=271d4c2">
+<link rel="stylesheet" href="css/avatar.css?v=271d4c2">
+<link rel="stylesheet" href="css/show.css?v=271d4c2">
+<link rel="stylesheet" href="css/ui3.css?v=271d4c2">
+<link rel="stylesheet" href="css/opening.css?v=271d4c2">
+<link rel="stylesheet" href="css/screen.css?v=271d4c2">
+<link rel="stylesheet" href="css/desk.css?v=271d4c2">
+<script>window.SAKURA_FILM_PARTS={"assets/opening/opening-cine.webm":{"chunk":3600000,"size":30538089},"assets/opening/opening-phone.mp4":{"chunk":3600000,"size":23552102},"assets/opening/opening-std.webm":{"chunk":3600000,"size":30350199},"assets/opening/opening-wide.webm":{"chunk":3600000,"size":30602441}}</script>
 </head>
 <body>
 <div id="view"></div>
@@ -109,8 +111,28 @@ body:not(.touch) .title-touch{display:none}
 
 <div id="meter" data-raw hidden></div>
 <button id="full" data-gl="full" aria-label="全屏" hidden>全屏</button>
+<div id="opening" hidden>
+  <div class="op-film"></div>
+  <div class="op-gate"><b>樱守之里</b><p>正在载入…</p></div>
+  <div class="op-say" aria-live="polite"></div>
+  <div class="op-ctl"><button class="op-snd"></button><button class="op-skip">跳过<kbd>Esc</kbd></button></div>
+</div>
+<script>
+// 第一次打开先盖上片头（js/opening.js 载好后接手）。看过了、系统开着“减弱动态效果”、从失败页直接接着玩、自动检查时不放
+try {
+  if (!localStorage.getItem('sakuramori-opening-v1') && !sessionStorage.getItem('sakura:restart') && !matchMedia('(prefers-reduced-motion: reduce)').matches && (!navigator.webdriver || window.SAKURA_OPENING === 'on')) {
+    const o = document.getElementById('opening'); o.hidden = false;
+    const skip = o.querySelector('.op-skip');
+    skip.onclick = () => { o.hidden = true; try { localStorage.setItem('sakuramori-opening-v1', '1'); } catch {} };
+    // 片头模块接手时会撤掉这个临时监听。
+    o.earlyEsc = (e) => { if (!o.hidden && e.code === 'Escape') skip.click(); };
+    addEventListener('keydown', o.earlyEsc);
+  }
+} catch {}
+</script>
 <div id="title">
   <button id="title-set" data-gl="cog" aria-label="设置">设置</button>
+  <button id="title-film">片头</button>
   <h1>樱守之里</h1>
   <p>白天出村打怪、采集，回村围墙盖房、招村民；夜里妖怪来袭，和村民一起守住樱守碑。</p>
   <div id="load"><div id="load-bar"></div></div>
@@ -145,7 +167,7 @@ body:not(.touch) .title-touch{display:none}
 <div id="placehint"></div>
 <div id="touch-place"><button data-action="rotate">旋转</button><button data-action="confirm">放下</button><button data-action="cancel">取消</button></div>
 <div id="gather" hidden><b></b><div><i></i></div></div>
-<div id="cmdbar" class="hud"><span id="cmd-sel">全部守卫</span><button data-cmd="all">全选</button><button data-cmd="hold">驻守</button><button data-cmd="focus">集中攻击</button><button data-cmd="retreat">撤退</button><button data-cmd="patrol">巡逻</button><span id="cmd-tip">拖动框选守卫，再下命令</span></div><div id="selbox"></div>
+<div id="cmdbar" class="hud"><span id="cmd-sel">全部守卫</span><button data-cmd="all">全选</button><button data-cmd="shape" title="切换阵型并点地面驻守">横阵 ↻</button><button data-cmd="hold">驻守</button><button data-cmd="focus">集中攻击</button><button data-cmd="retreat">撤退</button><button data-cmd="patrol">巡逻</button><span id="cmd-tip">拖动框选守卫，再下命令</span></div><div id="selbox"></div>
 <canvas id="minimap" title="切换俯瞰 V" role="button" tabindex="0" aria-label="切换俯瞰视角" class="hud" width="320" height="320"></canvas>
 <div id="guidearrow" class="hud" hidden><i></i><b></b></div>
 <button id="compass" class="hud off" data-tip="镜头回正｜右键或中键拖动转镜头，上下拖调俯仰，{{camL}} 和 {{camR}} 也能转，滚轮缩放" aria-label="镜头回正"><b>北</b></button>
@@ -176,6 +198,7 @@ body:not(.touch) .title-touch{display:none}
 <button id="use" class="hud" data-act="interact" data-gl="hand" aria-label="交互"></button>
 <div id="quick" class="hud"></div>
 <div id="petcmd" hidden><button data-pm="follow">跟随<kbd class="cap">1</kbd></button><button data-pm="stay">待命<kbd class="cap">2</kbd></button><button data-pm="attack">出击<kbd class="cap">3</kbd></button><button data-pm="gather">采集<kbd class="cap">4</kbd></button></div>
+<div id="slay" class="hud"><i id="slay-name"></i><strong id="slay-n"></strong><em>斩</em><u></u></div>
 <div id="combo"><b id="combo-n"></b><span id="combo-d"></span><em id="combat-cue"></em></div>
 <div id="bossbar"><div class="bport" id="boss-port"></div><div class="bmain"><div class="bname"><span id="boss-name"></span><span id="boss-res"></span><em id="boss-x"></em></div><div class="btrack" id="boss-track"><div class="blag" id="boss-lag"></div><div class="bfill" id="boss-fill"></div><span id="boss-hp"></span></div><div class="barmor" data-tag="护甲"><i id="boss-armor"></i></div></div></div>
 <div id="stick" class="hud"><div id="knob"></div></div>
@@ -188,14 +211,14 @@ body:not(.touch) .title-touch{display:none}
 <div id="help"><div data-say>
   <h2>怎么玩</h2>
   <p><b>守村的一天</b>　白天不限时，去墙外砍树、采石、翻废屋，打来的钱、妖骨和经验先进钱袋，回樱守碑旁才入账，倒下会撒掉一半。血条下面那条细的是经验，「待入账」是还在钱袋里的，回碑旁入账就升级。每讨伐 10 只小怪必出一只小首领「赤鬼头目」，每 50 只必出一只大首领「酒吞童子」（灯、塔、村民、宠物打死的都算，左上角写着还差几只）。白天出来的在你附近的野地里，走近才动手；夜里出来的跟着那一波杀进来。打倒保底掉好装备和大量妖骨、玉钢。任意一段空墙位都能装门，村里至少留一扇门。准备好按 {{night}} 守夜。守住了天亮自动存档；樱守碑碎了可以按当前布防再守这一夜，入夜前保存成功时，也能读回开战前的存档。</p>
-  <p><b>重击与追击</b>　按住 {{charge}} 或屏幕上的「蓄」，金光亮起再松手。满蓄重击能破防挑空，背靠城墙的妖怪被撞上墙时会露出破绽。也可防御时按住普攻，翻滚或施法结束后接蓄力。打中的普攻接技能，整套技能威力提升 25%。空斩命中再按普攻可使出落樱击。</p>
+  <p><b>重击与追击</b>　按住 {{charge}} 或屏幕上的「蓄」，金光亮起再松手。满蓄重击能破防挑空，背靠城墙的妖怪被撞上墙时会露出破绽。也可防御时按住普攻，翻滚或施法结束后接蓄力。打中的普攻接技能，整套技能威力提升 25%。空斩命中再按普攻可使出落樱击。装备页的「武器流派」能给一招换节奏和威力。白天菜单里的「首领演武」可以反复练首领的招式，村里时间暂停，不耗东西也没有奖励。</p>
   <p><b>刀与身法</b>　点按或长按 {{attack}} 连攻三段，第三击能打断巨鬼蓄力。{{skill}}、{{skill2}} 各装一招职业技能，在「技能」里查看已学会的招式并换招。用 {{defend+}} 施展职业防御。修验者按住挡、挡住一下接着按攻击是见切；忍者点一下翻滚，滚完下一刀必定会心；阴阳师点一下放符盾，替你挡一段伤害；退魔师按住金刚身，四面减伤、把身边的妖怪引过来。山吹和朔的防御见下方。{{jump}}起跳，空中按 {{attack}} 转身空斩，能砍到天上盘旋的鸦天狗。道场习得返刀，食堂用餐强化攻击。对空还可以靠弓櫓、冰灯笼、雷鼓台和箭楼；大筒打不到天上。躲开红圈，石墙能挡翻墙河童。</p>
   <p><b>山吹·巫</b>　敲手鼓指挥两只宠物。按 {{defend+}}「召回」，宠物会回到脚边，替你挡住接下来 1.5 秒的攻击。倒下的伙伴也会被带回来，趁机救起它。</p>
   <p><b>朔·鬼</b>　独自出村会持续掉血，击败妖怪后收集血珠续命。按 {{defend+}}「记仇」，接下来 3 秒的伤害先记账。随后 4 秒内每打中一次抵掉四分之一，击败一只就全部抵消，到期再扣余下的血。</p>
   <p><b>护阵与重守</b>　在碑旁击中敌人、精准防御或打断攻城蓄力都能补充护阵，倒地会清空护阵。按 {{report}} 看战报，点「整夜伤碑最多」能回看这种敌人对石碑伤害最高的一击。守城前或波间可以换阵，城墙先破就试试「固守城门」，漏怪伤碑就选「死守石碑」。</p>
   <p><b>每天出村</b>　清晨村外冒出三处地方，一天只来得及去两处，左上角「出村」写明报酬、能带路。端掉妖怪巢，今夜那个方向的妖怪少三成；救回被困的工匠，有空床就住下，还自带铺子；宝箱守得越严，装备越好。</p>
   <p><b>升级三选一</b>　第 1 夜开打前得到第一样，之后每升一级再得一样，整局有效。有强化可选时，右边会亮一枚金色的「强化待选」牌子，点它或按 {{boons}} 打开选择栏；打开时游戏暂停，不限时。不急的话先接着玩，次数会攒着。挑过的在「技能」里看。小首领掉「重抽」，大首领给一次更强的「极」。</p>
-  <p><b>村民与救援</b>　酒馆招人，民居给床位。白天跟村民交谈、接委托。救过的村民可能会把经历告诉邻居。商铺发货后，去指定城门外找金旗货车，靠近后随车走完全程，收货时多得一份。靠近倒地的村民按 {{interact}} 救助，医馆能集中救治，温泉能恢复状态。</p>
+  <p><b>村民与救援</b>　酒馆招人，民居给床位。白天跟村民交谈、接委托。救过的村民可能会把经历告诉邻居。村里有货摊时，成了家的村民可以开家族商铺（背包木材 4、石料 2，店主出 3 文进货），之后白天每天能和他家合办一件事：派商队、修引水渠（提水灭火更快），或每三天办一次迎灯会（在村的人士气上升）。商队出发后，去指定城门外找金旗货车，靠近后随车走完全程，收货时多得一份。靠近倒地的村民按 {{interact}} 救助，医馆能集中救治，温泉能恢复状态。</p>
   <p><b>小镇长大</b>　繁荣度 = 人口 ×2 + 所有设施等级之和。第一次到 10 碑前点灯，夜里碑旁 8 米内的妖怪不再狂暴；到 25 南边路口立牌坊，每天清晨有香火钱，酒馆多来一位应征者；到 45 牌坊下开市集，货摊九折、士气每天 +5；到 70 镇外种满樱树，樱守碑血量上限 +20%。长出来的不会再收回。</p>
   <p><b>战况</b>　点小地图或按 {{tactics}} 俯瞰塔的射程和战线，点地面标记，战斗继续。靠近破口按 {{interact}} 用木材抢堵。身边有几样东西时，右边会列出来：滚轮换，{{interact}} 确认，也可以直接点那个人或房子。点右边石碑头像或按 {{report}} 回看战报和定位待修处。</p>
   <p><b>采集与前哨</b>　墙外有带金圈的小采集点，采完会倒下，过一会儿在别处再长出来；也有林场、石场、铁砂矿，采空了天亮恢复一半。靠近按 {{interact}} 采集。樵夫小屋、石切场、铁砂炉要建在对应资源点旁边，村里有完好的仓库就天亮自动收货。</p>
@@ -209,6 +232,6 @@ body:not(.touch) .title-touch{display:none}
   <p><b>操作：</b>{{up}} {{left}} {{down}} {{right}} 移动（方向跟着镜头），{{attack+}}连斩（第三下最重；上一刀命中后马上接下一刀，伤害更高），{{skill}}、{{skill2}} 两招技能（普攻命中后按可以直接取消收招接技能），{{defend+}}防御，{{quick1}}、{{quick2}} 吃东西，{{tool}} 用道具，{{jump}}跳（空中按 {{attack}} 空斩），{{jutsu}} 忍术、{{jutsuNext}} 换招，{{ultimate}} 奥义（攒满后），{{heavy}} 吃团子，{{interact}} 交互，{{gear}} 角色。这些键和鼠标右键放哪一招，都能在「设置」的「键位和鼠标右键」里改。镜头：右键或中键拖动转（左右拖转方向、上下拖调俯仰），{{camL}}、{{camR}} 也能左右转，滚轮缩放，点小地图旁的罗盘或中键单击回正（俯仰一起回正）。点一下关闭。</p>
 </div></div>
 
-<script type="module" src="js/game.js?v=5d0d00a" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
+<script type="module" src="js/game.js?v=271d4c2" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
 </body>
 </html>

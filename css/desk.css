@@ -2,7 +2,7 @@
    --side：主画面左右各空多少；--page：背包这种整页左右各空多少。game.js 的 spread() 按 js/display.js 的 REACH、PAGE 算，普通比例的屏幕都是 0。
    用外边距挪，不用 translate：party 里的开始守夜键是按整个屏幕定位的，父级一有位移它就跟着错位。 */
 :root{--side:0px;--page:0px}
-.ui2 :is(#stat,#party,#activity,#feedbox,#crew,#quick){margin-left:calc(var(--side)/var(--hz,1))} /* --hz：这几样整体缩放过，外边距也会跟着缩，先除回来 */
+.ui2 :is(#slay,#stat,#party,#activity,#feedbox,#crew,#quick){margin-left:calc(var(--side)/var(--hz,1))} /* --hz：这几样整体缩放过，外边距也会跟着缩，先除回来 */
 .ui2 :is(#day2,#minimap,#compass,#skills,#msgs,#nightres.hud,#prompt,#combo,#skillcall.hud),.ui3 #party #goal-btn{margin-right:calc(var(--side)/var(--hz,1))}
 .ui2 :is(#nightres,#skillcall):not(.hud){margin-right:var(--side)}
 
@@ -18,7 +18,9 @@
 /* 标题页的全屏键：和右上角的设置对着。进了游戏收起来，用设置里的开关或 Alt+Enter，免得和左上角的血条挤 */
 .ui2 #full.desk{margin-left:var(--page);cursor:pointer;transition:background .15s}.ui2 #full.desk:hover{background:#2c3550d9}
 .ui2 #full.desk small{font:700 1.25rem/1 var(--sans);opacity:.7}
-.ui2 body:is(.playing,:has(#title.picking)) #full.desk{display:none}
+.ui2 body:is(.playing,:has(.lookp.editing)) #full.desk{display:none}
+/* 选人页也要能进全屏（12-29 用户：“退出全屏已经不能进入全屏了”）：四角都是画和字，缩成圆键，和右上角的返回、设置排成一排（样子在 screen.css，手机也用） */
+.ui2 body:has(#title.picking) #full.desk{top:2.4rem;margin:0}
 
 /* 设置里字数多的选项左右留点空，不然字顶着圆角 */
 .ui2 #panel .set-pick button:is([data-set-rate],[data-set-hud],[data-set-res],[data-set-fine]){box-sizing:border-box;padding:0 1.1rem;white-space:nowrap}

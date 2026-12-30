@@ -34,6 +34,10 @@
 
 /* 全屏键：标题页在左上角带字，和右上角的设置对着；进了游戏只剩一个小圆键 */
 #full[hidden]{display:none}
+/* 选人页：缩成圆键，排在右上角返回左边。捏脸时手机上的挪到「捏脸」两个字右边，电脑的收起来（见 desk.css） */
+.ui2 body:has(#title.picking) #full{left:auto;right:15rem;top:2.4rem;width:4.8rem;height:4.8rem;margin:0;padding:0;justify-content:center;gap:0;font-size:0;background:#0b0e1ab3;box-shadow:inset 0 0 0 .12rem #f4dfae88}.ui2 body:has(#title.picking) #full .g{font-size:2.2rem}.ui2 body:has(#title.picking) #full small{display:none}.ui2 body:has(#title.picking #title-music) #full{right:21rem}
+.ui2 body:has(.lookp.editing) #full:not(.desk){right:auto;left:21.4rem;top:2rem}
+@media (max-height:480px),(orientation:portrait) and (pointer:coarse) and (max-width:600px){.ui2 body:has(#title.picking) #full{top:1.6rem}.ui2 body:has(.lookp.editing) #full:not(.desk){left:12rem;top:.9rem}}
 .ui2 #full{position:fixed;left:2.8rem;top:2rem;z-index:9;display:flex;align-items:center;gap:1rem;min-height:0;height:4.4rem;padding:0 2rem 0 1.4rem;border:0;border-radius:3rem;background:#1c2233a6;box-shadow:inset 0 0 0 .12rem #ffffff4d;color:#fff;font:700 1.6rem/1 var(--sans)}.ui2 #full .g{font-size:2rem}.ui2 #full[hidden]{display:none}
 .ui2 body.playing #full{left:47.6rem;top:.6rem;z-index:6;width:5rem;height:5rem;padding:0;justify-content:center;gap:0;font-size:0}.ui2 body.playing #full .g{font-size:2.4rem}.ui2 body.playing #full.pin,.ui2 body.playing:is(:has(#panel.open:not(.side)),.booning) #full{display:none}
 .ui2 .set-pick [data-set-full]{padding:0 1.8rem;white-space:nowrap}
