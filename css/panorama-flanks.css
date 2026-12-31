@@ -1,18 +1,60 @@
-﻿/* 每块都留在 HUD 之外。按视口高度定字号，不跟地图缩放或渲染倍率一起变动。 */
+﻿/* 全景版的两组信息栏共用一条顶线。主 HUD 有 zoom，外侧情报卡没有。 */
+html.ui2.ui3.panorama {
+  --pano-top:calc(var(--vh)*5);
+  --pano-inset:calc(var(--pano-top) / var(--hz,1));
+  --pano-floor:calc(var(--vh)*4.5 / var(--hz,1));
+}
+html.ui3.panorama #stat{top:var(--pano-inset);height:11.8rem}
+html.ui3.panorama #stat::before{top:0}
+html.ui3.panorama #stat .bars{padding-top:1.15rem}
+html.ui3.panorama #face{margin-top:.3rem}
+html.ui3.panorama #lv{bottom:-.18rem}
+html.ui3.panorama #stat #mp{width:68%}
+html.ui3.panorama #stat #exp{width:100%}
+html.ui3.panorama #stat #exp span{
+  top:.95rem;font:600 1.42rem/1.2 var(--sans);color:#f4e4be;
+  max-width:100%;display:block;text-overflow:ellipsis;overflow:hidden
+}
+/* 间距放进队伍本身，切换模式时 ResizeObserver 同样会刷新任务起点。
+   不变换 #party，内部守夜键仍按视口固定。 */
+html.ui3.panorama #party{top:calc(var(--pano-inset) + 11.8rem);padding-top:1.05rem}
+html.ui3.panorama body:not(.dungeon){
+  --task-top:max(calc(var(--pano-inset) + 19.25rem),calc(var(--party-end,0px) + .85rem))
+}
+html.ui3.panorama #day2{top:var(--pano-inset)}
+html.ui3.panorama #minimap{top:calc(var(--pano-inset) + 1rem)}
+html.ui3.panorama #compass{top:calc(var(--pano-inset) - .1rem)}
+html.ui3.panorama #party #goal-btn{top:calc(var(--pano-inset) + 17.5rem)}
+/* 桌面消息跟着守夜键；双宠、樱庭都在左边，不应再把它推下去。 */
+html.ui3.panorama body #msgs,
+html.ui3.panorama body:has(#party.duo) #msgs{top:calc(var(--pano-inset) + 23.5rem)}
+html.ui3.panorama #combo{right:37.8rem}
+html.ui3.panorama #combat-cue{max-width:36rem}
+html.ui3.panorama #bossbar{top:var(--pano-inset)}
+html.ui3.panorama :is(#quick,#skills,#dock:not(.crowded)){bottom:var(--pano-floor)}
+html.ui3.panorama #feedbox{bottom:calc(var(--pano-floor) + 10rem)}
+html.ui3.panorama :is(#ult,#quick .rd2){width:6.2rem;height:6.2rem;margin-top:0}
+html.ui3.panorama #dock{padding:1.25rem;gap:.88rem}
+html.ui3.panorama #dock button{width:6.2rem;height:6.2rem}
+/* 方向坐标是视口像素。只缩放箭头图形，缩放中心保持在目标射线上。 */
+html.ui3.panorama #guidearrow{
+  zoom:1;transform:scale(var(--hz,1));border-radius:50%;
+  background:radial-gradient(#191827e6 15%,#171a2e9c 56%,transparent 69%)
+}
 #panorama-flanks{display:none}
 html.panorama body.playing #panorama-flanks:not([hidden]){
-  --wing:min(calc(var(--vh)*37),calc(var(--side) - var(--vh)*3));
-  --gap:calc((var(--side) - var(--wing)) / 2);
+  --wing:min(calc(35rem * var(--hz,1)),calc(var(--side) - 2.4rem * var(--hz,1)));
+  --gap:calc(var(--side) - var(--wing));
   --leaf:#9fdec9;--ember:#ff9785;--gold:#f1cd87;
   display:block;position:fixed;inset:0;z-index:5;pointer-events:none;user-select:none;
-  color:#fff8ea;font:600 clamp(12px,calc(var(--vh)*1.94),50px)/1.5 var(--sans,sans-serif);
+  color:#fff8ea;font:600 max(11px,calc(1.78rem * var(--hz,1)))/1.5 var(--sans,sans-serif);
   font-variant-numeric:tabular-nums
 }
 #panorama-flanks *{box-sizing:border-box;pointer-events:none}
 #panorama-flanks section{
   --accent:var(--leaf);
-  position:absolute;top:50%;transform:translateY(-50%);width:var(--wing);
-  padding:.9em 1em .85em;border-radius:.54em;background:linear-gradient(147deg,#172333e8,#101728df 68%,#1e2333ce);
+  position:absolute;top:var(--pano-top);width:var(--wing);
+  padding:.9em 1em .85em;border-radius:.58em;background:linear-gradient(125deg,#253044ed,#171a2eeb 72%);
   border:1px solid #d6b77a80;box-shadow:inset 0 0 0 .17em #10162655,0 .36em 1.2em #090c1847;
   overflow:hidden;isolation:isolate
 }
