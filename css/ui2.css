@@ -733,3 +733,25 @@ body.in-drill:after{display:none!important}
 #boonbar .card2.completes{box-shadow:0 0 0 max(.24rem,2px) #93ffe5,0 0 3rem #44eec990,0 1.6rem 4rem #000a}
 #boonbar .card2.completes:is(:focus-visible,:hover,.hot){box-shadow:0 0 0 max(.4rem,3px) #cefff4,0 0 4.5rem #44eec9}
 #boonbar .path-ready{position:absolute;z-index:3;top:22%;left:0;padding:.35em .85em .35em .55em;font:700 max(1.65rem,12px)/1.25 var(--sans);white-space:nowrap;color:#ecfff9;background:#07564e;box-shadow:0 1px 5px #0009;border:1px solid #93ffe5;border-left:0;border-radius:0 2em 2em 0}
+
+/* 同一强化界面内切换定向和意向，窄屏保留独立滚动区域。 */
+#boonbar:not(.b-routes) .route-intro,#boonbar:not(.b-routes) .route-list,#boonbar:not(.b-routes) .route-swap b,
+#boonbar.b-routes .path-aim>p:not(.route-intro),#boonbar.b-routes .path-list:not(.route-list),#boonbar.b-routes .route-swap span{display:none}
+#boonbar .route-swap{display:flex;flex-direction:row-reverse;align-items:center;gap:1em}
+#boonbar .route-swap button{font:600 max(13px,1.6rem)/1.3 var(--serif);border:1px solid #ceb48590;background:#213854;color:#baf9df;padding:.53em .8em;border-radius:2em}
+#boonbar .path-aim>.path-list{min-height:0;overscroll-behavior:contain}
+#boonbar .path-aim>.route-list button:has(strong):focus-visible{outline:2px solid #fae0a3;outline-offset:-3px}
+
+.path-desk h3{margin:.72em 0 .32em;color:#ffd58c;font:700 1.13em var(--serif)}
+.path-desk .muted,.path-desk .sub{line-height:1.55}
+.path-desk .bld-btns{flex-wrap:wrap;gap:.4em}
+#drill-stage.path-dojo .drill-cue span{display:block;margin-top:.32em}
+#drill-stage.path-dojo [data-cast]{background:#ffdd98;color:#2d1723}
+@media(max-width:700px){#drill-stage.path-dojo .drill-cue{top:16%;width:86%;max-width:27em}#drill-stage.path-dojo button{padding:.5em .75em}#drill-stage.path-dojo header{top:1%}}
+
+.ui2 #panel .path-desk :is(.path-tabs,.path-actions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em;margin:.8em 0}
+.ui2 #panel .path-desk .path-tabs button{background:#1a243c;color:#dfd4ba;border:1px solid #a5885761;border-radius:.64em;text-align:center;justify-content:center;min-height:3.7rem;padding:.48em .7em;font-size:max(13px,1.7rem)}
+.ui2 #panel .path-desk .path-tabs button[aria-pressed=true]{color:#ffe6a6;border-color:#e8b15a;background:linear-gradient(100deg,#684733,#392c34)}
+.ui2 #panel .path-desk [data-lab=try]{background:linear-gradient(105deg,#a9f5db,#66c8b6);color:#163542}
+.path-desk .path-piece{display:inline-block;padding:.22em .5em;background:#12192b;border:1px solid #b9a77d66;border-radius:.5em;margin-bottom:.55em;color:#f5da9a}
+.path-desk .path-piece.kept{color:#a4ffda;border-color:#9eedbb66}

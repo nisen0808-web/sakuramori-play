@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>樱守之里 3D 试玩版</title>
-<meta name="sakura:version" content="2026.12.31-2（0310e02）">
+<meta name="sakura:version" content="2026.12.31-3（0401c15）">
 <meta name="sakura:feedback" content="https://github.com/nisen0808-web/sakuramori-play/issues/new">
 <meta name="sakura:credits" content="credits.html">
 <link rel="manifest" href="app/manifest.webmanifest">
@@ -23,9 +23,9 @@ addEventListener('error',function(e){if(!window.__sakura&&e.message)sakuraFail('
   try{var g=document.createElement('canvas').getContext('webgl2');if(!g)throw 0;var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){sakuraFail('浏览器没有开启 3D 加速（WebGL 2），打不开游戏。请换个浏览器，或在浏览器设置里打开硬件加速')}
 })();
 </script>
-<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=0310e02" } }</script>
-<link rel="modulepreload" href="lib/three.module.js?v=0310e02">
-<link rel="modulepreload" href="js/game.js?v=0310e02">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=0401c15" } }</script>
+<link rel="modulepreload" href="lib/three.module.js?v=0401c15">
+<link rel="modulepreload" href="js/game.js?v=0401c15">
 <link rel="icon" type="image/png" href="assets/icons/ui-shrine.png">
 <meta name="description" content="一款日式塔防加动作 RPG 的 3D 网页试玩版。从灯、影丸、葵、弁丸、山吹和朔六位守人中选择一位，白天采集建村，任意墙段装门，夜里守住樱守碑。对空靠弓櫓、冰灯笼、雷鼓台和箭楼。类似手游的塔防 ARPG。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,15 +94,15 @@ body.touch .title-keys{display:none}
 body:not(.touch) .title-touch{display:none}
 @keyframes tuthl{0%,100%{box-shadow:0 0 0 2px #ffd84a,0 0 10px 2px #ffd84a88}50%{box-shadow:0 0 0 4px #fff3b8,0 0 26px 8px #ffd84acc}}
 </style>
-<link rel="stylesheet" href="css/ui2.css?v=0310e02">
-<link rel="stylesheet" href="css/guard.css?v=0310e02">
-<link rel="stylesheet" href="css/motion.css?v=0310e02">
-<link rel="stylesheet" href="css/avatar.css?v=0310e02">
-<link rel="stylesheet" href="css/show.css?v=0310e02">
-<link rel="stylesheet" href="css/ui3.css?v=0310e02">
-<link rel="stylesheet" href="css/opening.css?v=0310e02">
-<link rel="stylesheet" href="css/screen.css?v=0310e02">
-<link rel="stylesheet" href="css/desk.css?v=0310e02">
+<link rel="stylesheet" href="css/ui2.css?v=0401c15">
+<link rel="stylesheet" href="css/guard.css?v=0401c15">
+<link rel="stylesheet" href="css/motion.css?v=0401c15">
+<link rel="stylesheet" href="css/avatar.css?v=0401c15">
+<link rel="stylesheet" href="css/show.css?v=0401c15">
+<link rel="stylesheet" href="css/ui3.css?v=0401c15">
+<link rel="stylesheet" href="css/opening.css?v=0401c15">
+<link rel="stylesheet" href="css/screen.css?v=0401c15">
+<link rel="stylesheet" href="css/desk.css?v=0401c15">
 <script>window.SAKURA_FILM_PARTS={"assets/opening/opening-cine.webm":{"chunk":3600000,"size":30538089},"assets/opening/opening-phone.mp4":{"chunk":3600000,"size":23552102},"assets/opening/opening-std.webm":{"chunk":3600000,"size":30350199},"assets/opening/opening-wide.webm":{"chunk":3600000,"size":30602441}}</script>
 </head>
 <body>
@@ -232,6 +232,6 @@ try {
   <p><b>操作：</b>{{up}} {{left}} {{down}} {{right}} 移动（方向跟着镜头），{{attack+}}连斩（第三下最重；上一刀命中后马上接下一刀，伤害更高），{{skill}}、{{skill2}} 两招技能（普攻命中后按可以直接取消收招接技能），{{defend+}}防御，{{quick1}}、{{quick2}} 吃东西，{{tool}} 用道具，{{jump}}跳（空中按 {{attack}} 空斩），{{jutsu}} 忍术、{{jutsuNext}} 换招，{{ultimate}} 奥义（攒满后），{{heavy}} 吃团子，{{interact}} 交互，{{gear}} 角色。这些键和鼠标右键放哪一招，都能在「设置」的「键位和鼠标右键」里改。镜头：右键或中键拖动转（左右拖转方向、上下拖调俯仰），{{camL}}、{{camR}} 也能左右转，滚轮缩放，点小地图旁的罗盘或中键单击回正（俯仰一起回正）。点一下关闭。</p>
 </div></div>
 
-<script type="module" src="js/game.js?v=0310e02" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
+<script type="module" src="js/game.js?v=0401c15" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
 </body>
 </html>
