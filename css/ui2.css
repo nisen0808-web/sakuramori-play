@@ -697,7 +697,39 @@ body.in-drill:after{display:none!important}
 #drill-stage .drill-cue em{background:#ffbd68;transform-origin:left}
 #drill-stage .drill-cue .filled,#drill-stage[data-round=success] em{background:#66ecd1}
 #drill-stage[data-round=miss] em{background:#ff826b}
+#drill-stage.reprise footer{justify-content:space-between;bottom:4%;left:4%;right:4%;align-items:flex-end}
+#drill-stage.reprise:not([data-round=playing]) footer{display:none}
+#drill-stage.reprise [data-pad]{display:grid;place-items:center;width:clamp(90px,calc(var(--vh)*23),152px);aspect-ratio:1;border:2px solid #f8db9988;border-radius:50%;background:#0d1f35a1;touch-action:none}
+#drill-stage.reprise [data-pad] i{width:36%;aspect-ratio:1;background:radial-gradient(circle at 40% 26%,#ffe9be,#c99451);border-radius:50%;box-shadow:0 3px 12px #070c21aa}
+#drill-stage.reprise [data-actions]{display:flex;gap:.5em}
+#drill-stage.reprise [data-reprise-act]{padding:.55em .94em;min-width:5.8em}
+#drill-stage.reprise [data-reprise-act=attack]{background:#942f43eb;color:#ffefd2}
+#drill-stage.reprise [data-reprise-act=defend]{color:#8dffdd;border-color:#8dffdd}
+#drill-stage.reprise .cool{opacity:.65}
+#drill-stage.reprise [data-fast]{position:absolute;top:100%;left:0;min-height:38px;padding:.38em .82em;font-size:.92em}
+#drill-stage.reprise .reprise-prompt{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:min(90%,29em);padding:.85em 1.25em;text-align:center;box-sizing:border-box;border:1px solid #d3b478aa;border-radius:.85em;background:linear-gradient(108deg,#16243df7,#121733f7);box-shadow:0 .7em 2em #060d19ac}
+#drill-stage.reprise .reprise-prompt strong{color:#ffda94;font-size:1.13em}
+#drill-stage.reprise .reprise-prompt p{margin:.4em 0 .7em;line-height:1.5}
+#drill-stage.reprise .drill-cue{font-size:clamp(12px,calc(var(--vh)*2.3),21px);width:min(50%,26em);top:2%;padding:.5em}
+@media(max-height:500px){#drill-stage.reprise{font-size:13px}#drill-stage.reprise header{top:1%}#drill-stage.reprise .reprise-prompt{bottom:3%;padding:.65em .95em}}
+@media(max-width:560px) and (pointer:fine){#drill-stage.reprise header b{display:none}#drill-stage.reprise header{justify-content:flex-end}#drill-stage.reprise .drill-cue{width:58%;left:2%;transform:none}#drill-stage.reprise [data-reprise-act]{min-width:44px;padding:.4em}#drill-stage.reprise [data-actions]{gap:.3em}#drill-stage.reprise [data-fast]{left:auto;right:0;top:112%}}
 @media(max-width:730px){#drill-stage header{top:1%;font-size:12px}#drill-stage .drill-cue{font-size:12px;top:14%}#drill-stage footer{bottom:1%}}
 /* 巫带两只宠物：两张卡各描一圈颜色，和地上桩子、口令条上的头像同色 */
 .ui2 .mem[hidden]{display:none}@media (min-height:541px) and (pointer:fine){.ui2 body:has(#party.duo) #msgs{top:max(37.6rem,calc(var(--party-end,0px) + 1rem));max-height:16.5rem}}.ui2 #party.duo #m-pet img{outline:.2rem solid #ffd84a;outline-offset:-.1rem}.ui2 #party.duo #m-pet2 img{outline:.2rem solid #6fc8ff;outline-offset:-.1rem}
 .ui2 #petcmd .who{display:flex;gap:.6rem;margin-right:.4rem}.ui2 #petcmd .who[hidden]{display:none}.ui2 #petcmd .who button{padding:0;width:4.4rem;border-radius:50%;opacity:.6;background:radial-gradient(circle at 50% 30%,#6f7f9f,#2d3648);box-shadow:none}.ui2 #petcmd .who button.t0{outline:.25rem solid #ffd84a}.ui2 #petcmd .who button.t1{outline:.25rem solid #6fc8ff}.ui2 #petcmd .who button.on{opacity:1;transform:scale(1.16)}.ui2 #petcmd .who img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* 流派定向与三张牌共用一个暂停层，窄屏只滚动选项。 */
+#boonbar:not(.choosing-path) .path-aim,#boonbar.choosing-path>:not(.path-aim){display:none}
+#boonbar .path-aim{display:flex;flex-direction:column;align-items:center;gap:1.1rem;width:min(84rem,calc(var(--vw)*88));max-height:calc(var(--vh)*88);color:#ffe7b4;text-align:center}
+#boonbar .path-aim h2{font:700 2.8rem/1.2 var(--serif)}
+#boonbar .path-aim p{font-size:max(1.6rem,12px);line-height:1.4}
+#boonbar .path-list{width:100%;overflow:auto;display:grid;gap:.7rem;padding:.5rem;touch-action:pan-y}
+#boonbar .path-list button{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.4rem;align-items:center;padding:.85rem 1.5rem;text-align:left;border:1px solid #c99d5a75;background:#171e34ed;border-radius:.8rem;color:#ffe7b4;font-size:max(1.7rem,12px);line-height:1.36}
+#boonbar .path-list button:hover,#boonbar .path-list button:focus-visible{background:#343b58;border-color:#edc482}
+#boonbar .path-list span{grid-column:1;color:#e5e8f5;font-size:max(1.45rem,12px)}
+#boonbar .path-list strong{grid-area:1/2/3/3;color:#a4edce}
+@media(max-width:600px){#boonbar .path-list button{grid-template-columns:1fr}#boonbar .path-list strong{grid-area:auto}#boonbar .bf{gap:.8rem}}
+
+/* 只有已装备、选下当场生效的新流派才亮边，未装备及升阶不打扰。 */
+#boonbar .card2.completes{box-shadow:0 0 0 max(.24rem,2px) #93ffe5,0 0 3rem #44eec990,0 1.6rem 4rem #000a}
+#boonbar .card2.completes:is(:focus-visible,:hover,.hot){box-shadow:0 0 0 max(.4rem,3px) #cefff4,0 0 4.5rem #44eec9}
+#boonbar .path-ready{position:absolute;z-index:3;top:22%;left:0;padding:.35em .85em .35em .55em;font:700 max(1.65rem,12px)/1.25 var(--sans);white-space:nowrap;color:#ecfff9;background:#07564e;box-shadow:0 1px 5px #0009;border:1px solid #93ffe5;border-left:0;border-radius:0 2em 2em 0}
