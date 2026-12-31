@@ -12,7 +12,8 @@ html.ui3{
 .ui3 .sk.art.cool .face2,.ui3 .sk.art.dry .face2{background-blend-mode:luminosity;background-color:#2a3048}.ui3 .sk.empty .face2{background:#0b0e1a}
 .ui3 .sk.cool .face2 u{background:conic-gradient(#0b0e1a00 var(--p),#0b0e1ac4 0)}
 .ui3 #stat{--hpc:linear-gradient(180deg,#d3f56a,#93d42a 55%,#6fae1c)}.ui3 #stat.hurt{--hpc:linear-gradient(180deg,#ff9d7d,#e8492f 60%,#b8301f)}
-@media (min-height:541px) and (pointer:fine){
+/* 全景桌面允许 1850×520 起，和 js/sakura-court.js 的底栏避让同步。 */
+@media (pointer:fine) and ((height > 540px) or ((min-width:1850px) and (min-height:520px))){
  .ui3 body.playing #fx{background:none}
  .ui3 :is(#minimap,#compass,#day2,#activity){margin-top:0}
  /* 左上：头像、等级牌、三条，锁成一块 */
@@ -111,7 +112,7 @@ html.ui3{--gold:#e0bd7a}
 .ui3 :is(.x,.bb-x){border-radius:.6rem;background:var(--lac);box-shadow:var(--rim);color:var(--gilt)}.ui3 :is(.x,.bb-x):hover{background:var(--kin);color:#3b2408}
 
 /* ===== 手机横屏：拇指位置照旧，换底板和彩色图标 ===== */
-@media (max-height:540px),(pointer:coarse){
+@media (max-height:540px) and (width < 1850px),(height < 520px),(pointer:coarse){
  .ui3 body.playing #fx{background:none}
  .ui3 #stat{left:1.2rem;top:1rem;width:33rem;height:8.4rem;align-items:stretch;gap:0}.ui3 #stat::before{content:"";position:absolute;left:4rem;right:0;top:.6rem;bottom:0;border-radius:.6rem;background:var(--lac);box-shadow:var(--rim)}
  .ui3 #face,.ui3 #face::after{width:8.8rem;height:8.6rem}.ui3 #face::before{left:.5rem;width:7.6rem;height:7.6rem}

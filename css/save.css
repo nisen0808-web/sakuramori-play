@@ -1,0 +1,6 @@
+/* 自动存档：头像那块右下角的小字，存好了亮一下就走，没存上一直红着。标题页「继续」下面写什么时候存的 */
+#saved{position:absolute;right:1.1rem;bottom:.75rem;z-index:1;display:flex;align-items:center;gap:.4rem;font:600 1.2rem/1 var(--sans);color:#e6cf9c;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap}
+#saved.on{opacity:.9}#saved svg{width:1.15rem;height:1.15rem}#saved.bad{color:#ff9d8c;opacity:1}
+.ui2 .save-bad{color:#ffb9ad;font-weight:700}
+.ui3 #title:not(.picking,.eve) #title-btns #b-cont[data-when]::after{content:attr(data-when);position:absolute;left:0;right:0;top:calc(100% + .9rem);text-align:center;letter-spacing:.04em;font:500 max(11px,1.3rem)/1 var(--sans);color:#ece5d8b8;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#saved{transition:none}}

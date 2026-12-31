@@ -122,11 +122,12 @@ html.ui3{
 .ink-empty{text-align:center;display:grid;justify-items:center;gap:1.3rem;padding:5rem 2rem}
 .ink-empty .hanamon{width:5rem;height:5rem;color:#f6a9b4}
 .ink-empty strong{font:900 2.4rem var(--serif);letter-spacing:.08em}
-@media (min-height:541px) and (pointer:fine){
+/* 全景桌面允许 1850×520 起，和 js/sakura-court.js 的底栏避让同步。 */
+@media (pointer:fine) and ((height > 540px) or ((min-width:1850px) and (min-height:520px))){
  .ui3 #dock{left:calc(50% - var(--dock-shift,10rem))}
  .ui3 #dock.crowded{bottom:12.6rem;left:50%}
 }
-@media (max-height:540px),(pointer:coarse){
+@media (max-height:540px) and (width < 1850px),(height < 520px),(pointer:coarse){
  .ui3 #title:not(.picking,.eve) #title-btns button{font-size:max(12px,1.8rem);padding:0 1.5rem}
  .ui3 #title:not(.picking,.eve) #title-btns #b-new{min-width:13rem}
  .ui3 #title:not(.picking,.eve) .sato-mark{font-size:1.7rem}

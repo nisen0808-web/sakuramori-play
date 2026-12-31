@@ -1,0 +1,65 @@
+﻿.saga-sheet{box-sizing:border-box;width:min(92rem,calc(var(--vw)*87));color:#f8ebd4;line-height:1.55;padding:.3rem .8rem 2rem;max-width:92rem;margin:auto}
+.saga-sheet nav,.saga-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.saga-sheet nav{position:sticky;z-index:3;top:0;background:#171e36f7;padding:.6rem .2rem}
+.saga-sheet :is(button,button.plain),#panel .saga-link{padding:.72rem 1.15rem;border:1px solid #817056;border-radius:.65rem;background:linear-gradient(155deg,#313b58,#21283c);color:#ffe2a2;font-size:1.55rem;font-weight:bold;line-height:1.3;min-height:3.9rem;white-space:normal}
+#panel .saga-link{display:block;width:100%;margin:.45rem 0;color:#a9efdf;background:#193844;border-color:#488f90}
+.saga-sheet nav button{flex:auto}
+.saga-sheet button.active,.saga-sheet button:hover:enabled{color:#1c2139;background:linear-gradient(155deg,#ffe8ba,#caa36f);border-color:#ffe8ba}
+.saga-sheet button:disabled{opacity:.56}
+.saga-sheet article{margin:1rem 0;padding:1.4rem 1.6rem;background:linear-gradient(145deg,#2b344fa8,#14182db0);border:1px solid #67759373;border-radius:1.1rem}
+.saga-sheet h3{font-size:2rem;margin:0 0 .65rem;color:#ffdfac}
+.saga-sheet article p{font-size:1.58rem;margin:.5rem 0 1rem}
+.saga-sheet .saga-notice,.saga-sheet strong{color:#8aebda}
+.saga-sheet small{display:block;color:#c1cce0;font-size:1.35rem}
+.saga-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.saga-grid button{min-height:5rem;text-align:left}
+.saga-sheet button.active small,.saga-sheet button:hover:enabled small{color:#35354a}
+.saga-sheet .saga-actions{margin:.6rem 0}
+.saga-sheet .saga-actions button{flex:auto}
+.saga-sheet .saga-numbers{font-variant-numeric:tabular-nums}
+.saga-sheet .saga-numbers b{color:#8aebda}
+
+
+/* 锻造配方是清单，避开建筑界面同名的方形材料格。 */
+.ui2 .forgev ul.need{width:100%;flex:none;overflow:visible;box-shadow:none;background:none}
+.ui2 .forgev ul.need li{min-height:4.6rem;height:auto!important;padding:.4rem .7rem}
+.ui2 .forgev ul.need img{width:3.7rem;height:3.7rem;flex:none}
+.ui2 .forgev ul.need i{display:inline;background:none;height:auto}
+.ui2 .forgev ul.need b{font-size:1.65rem;white-space:nowrap}
+.ui2 .forgev .hunt-links{display:flex;flex-wrap:wrap;gap:.6rem;flex:none}
+.ui2 .forgev .hunt-links .chipb,.ui2 .forgev .set .chipb[data-f-hand]{min-height:3.8rem;padding:0 1.2rem;background:#384866;color:#ffe8b6}
+.ui2 .forgev .hunt-links .chipb:hover,.ui2 .forgev .set .chipb[data-f-hand][aria-pressed="true"]{background:#1b6258;color:#fff8df}
+.saga-sheet .saga-grid button[data-hunt]{display:block;text-align:center;line-height:1.5}
+.saga-sheet .saga-grid button[data-hunt] small{margin-top:.3rem}
+
+#drill-stage.saga-spar footer{display:flex;gap:1rem;align-items:center;justify-content:center}
+#drill-stage.saga-spar button[hidden]{display:none!important}
+#drill-stage.saga-spar button[data-key]{user-select:none;touch-action:none;min-height:5rem}
+#drill-stage.saga-spar .drill-cue{width:min(62rem,calc(var(--vw)*60));white-space:normal}
+#drill-stage.saga-spar .drill-cue span{font-size:1.65rem}
+
+#panel .saga-sheet .saga-grid button[data-hunt]{display:flex;align-items:center;gap:.7rem;padding:.8rem;text-align:left}
+#panel .saga-sheet [data-hunt] img{width:3.8rem;height:3.8rem;object-fit:contain}
+#panel .saga-sheet [data-hunt] small{color:#d6deed}
+#panel .saga-sheet [data-hunt]:is(.active,:hover) small{color:#2a344f}
+#panel .saga-sheet .saga-grid:has([data-hunt]){grid-template-columns:repeat(4,minmax(0,1fr))}
+#panel .saga-sheet .saga-grid .saga-card{padding:1.1rem}
+#panel .saga-sheet .saga-grid .saga-card p{font-size:1.45rem;line-height:1.45}
+#panel .saga-sheet .saga-grid strong{display:inline-block}
+#panel .saga-sheet .saga-grid .saga-card button{min-height:3.8rem;text-align:center}
+#drill-stage.saga-spar .drill-cue{max-width:54%;pointer-events:none}
+
+#panel .saga-sheet .craft-book section{padding-top:.7rem}
+#panel .saga-sheet .craft-book section .saga-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.38rem}
+#panel .saga-sheet .craft-book [data-craft]{line-height:1.4;overflow-wrap:anywhere}
+#panel .saga-sheet .craft-book button.active small{color:#2c3149}
+#panel .saga-sheet nav button{padding:.63rem .82rem}
+
+#panel .saga-sheet .saga-grid:has([data-road]){grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#panel .saga-sheet button:is([data-road],[data-craft]){display:block;text-align:left;line-height:1.4;padding:1rem 1.25rem}
+#panel .saga-sheet button:is([data-road],[data-craft]) small{display:block;color:#d7e1ee;font-size:1.42rem;margin:.22rem 0 0;font-weight:normal}
+#panel .saga-sheet button:is([data-road],[data-craft]):is(.active,:hover:enabled) small{color:#253555}
+#panel .saga-sheet .saga-grid [data-road] b{display:block;font-size:1.85rem;line-height:1.55}
+#panel .saga-sheet .craft-book button[data-craft].active{box-shadow:inset 0 .3rem #a46b32}
+#panel .saga-sheet :is([data-road],[data-craft]):focus-visible{outline:2px solid #83f0db;outline-offset:2px}
+#panel .saga-sheet nav button{white-space:nowrap}
