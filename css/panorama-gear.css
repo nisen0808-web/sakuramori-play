@@ -1,0 +1,88 @@
+/* 只在全景的装备页把书页放宽。让背景越过边距，左右栏各自滚动。 */
+html.panorama #panel.own:has(.gearv.gp){--page:max(0px,calc((var(--vw)*100 - 241rem)/2));border-inline-width:var(--page)}
+html.panorama .gp .gp-main{
+  position:absolute;inset:9rem 5rem 3rem;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);gap:2.4rem;
+}
+html.panorama .gp>.tabs.word{gap:3rem}
+html.panorama .gp .gp-rack,html.panorama .gp .gp-book{
+  position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;
+  padding:2.1rem 2.6rem 1.7rem;color:var(--cream);
+  border-block:1px solid #e3c49b77;background:linear-gradient(135deg,#18253bdd,#171b36ba);
+  box-shadow:inset 0 1.2rem 2.2rem #8399c30c,0 .4rem 2rem #13153528;
+}
+html.panorama .gp header,html.panorama .gp .gp-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+html.panorama .gp header{margin-bottom:1.3rem;padding-bottom:1.25rem;border-bottom:1px solid #dfc39b52}
+html.panorama .gp h2{font:700 2.8rem/1.3 var(--serif);letter-spacing:.06em;overflow-wrap:anywhere}
+html.panorama .gp header h2:before{content:"";display:inline-block;vertical-align:.12em;width:1.7rem;height:1.7rem;background:#f6c8be;mask:var(--saku) center/contain no-repeat;margin-right:1.1rem}
+html.panorama .gp .gp-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:.65rem;margin:0 0 1.5rem}
+html.panorama .gp .plain{
+  border:1px solid #e1daca36;color:#ece5d8de;background:#131d343d;box-shadow:none;
+  text-shadow:none;border-radius:.42rem;padding:.7rem 1rem;min-height:3.9rem;
+  font:600 1.56rem/1.4 var(--sans);display:flex;align-items:center;justify-content:center;gap:.85rem;cursor:pointer;
+}
+html.panorama .gp header .plain{white-space:nowrap;padding-inline:1.65rem;color:#ffe7b7}
+html.panorama .gp .plain small{color:#9db7db;font:500 1.45rem/1.3 var(--fig)}
+html.panorama .gp button.plain:hover{color:white;border-color:#ffe4a59c;background:#ffffff13}
+html.panorama .gp button.plain[aria-pressed=true]{border-color:#f2d09a;background:linear-gradient(95deg,#70504699,#56475388);color:#ffe6ac}
+html.panorama .gp button.plain[aria-pressed=true] small{color:#ffe8c6}
+html.panorama .gp button:focus-visible{outline:.24rem solid #fff;outline-offset:-.28rem}
+html.panorama .gp .gp-list,html.panorama #panel .gearv.gp .gp-book .info{
+  flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:#eed0a568 #111a310f;touch-action:pan-y;overflow-wrap:anywhere;
+  padding-bottom:1.5rem;mask-image:linear-gradient(#000 calc(100% - 1.35rem),transparent);
+}
+html.panorama .gp .gp-list{display:flex;flex-direction:column;gap:.7rem;padding-right:.7rem}
+html.panorama .gp .gp-empty{padding:3rem 1rem;line-height:1.9;color:#d4d7e5}
+html.panorama .gp .gp-item{
+  flex:none;display:grid;grid-template-columns:6.4rem minmax(0,1fr) auto;gap:1.6rem;
+  border:1px solid #f0e4db22;border-left:.26rem solid var(--tier);border-radius:.3rem;
+  background:linear-gradient(90deg,#8193be26,#a4b2da0c);padding:.68rem 1.65rem .68rem .78rem;text-align:left;
+}
+html.panorama .gp .gp-art{position:relative;display:grid;place-items:center;height:6.4rem;width:6.4rem;
+ background:radial-gradient(circle,#ffffff1c,#8e96b730);color:#afbdcf58;border-radius:.35rem;font-size:3.2rem}
+html.panorama .gp .gp-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+html.panorama .gp .gp-art:has(img) .g{opacity:.08}
+html.panorama .gp .gp-item strong{font:700 2.12rem/1.3 var(--serif);color:var(--tier);display:block;overflow-wrap:anywhere}
+html.panorama .gp .gp-item small{font:500 1.5rem/1.3 var(--sans);display:block;margin-top:.52rem;color:#c1c9df}
+html.panorama .gp .gp-item em{font-style:normal;color:#97e9cb}
+html.panorama .gp .gp-item b{font:600 1.75rem/1.4 var(--fig);color:#ffdfaa}
+html.panorama .gp .gp-stage{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center}
+html.panorama .gp .gp-stage:before{
+  content:"";position:absolute;z-index:-1;top:7%;height:74%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 61%,#eed0d136,#f6beae0b 70%,transparent 71%);
+  box-shadow:0 0 0 .12rem #f7d0a142,0 0 0 .9rem #ffffff08,0 0 0 1rem #f7d0a129;
+}
+html.panorama .gp .gp-stage .doll.bport{width:94%;height:auto;top:5rem;bottom:9.5rem}
+html.panorama .gp .gp-hero{display:flex;gap:1.8rem;align-items:baseline;color:#f5ddb4;text-shadow:0 .25rem .8rem #0c1428}
+html.panorama .gp .gp-hero b{font:700 3.2rem/1.3 var(--serif);letter-spacing:.1em;color:#fff}
+html.panorama .gp .gp-hint{margin-top:auto;font-size:1.56rem;line-height:1.45;text-align:center;color:#ffeace}
+html.panorama .gp .plans{width:65%;position:static;margin-top:1.5rem}
+html.panorama #panel .gearv.gp .gp-book .info{
+  width:auto;height:auto;max-height:none;position:static;animation:none;padding-right:1.25rem;
+}
+html.panorama .gp .gp-book .gstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1rem}
+html.panorama .gp .gp-book .info h4{font-size:1.85rem}
+html.panorama .gp .gp-book .gear-scan{font-size:1.65rem}
+html.panorama .gp .gp-book .gear-scan>div{gap:1rem;padding:.5rem .4rem}
+html.panorama .gp .gp-book .gear-scan>.caution,html.panorama .gp .gp-warn{color:#fac19f}
+html.panorama .gp .gp-book .gp-stats{border-left:.22rem solid #d7bf98;margin:.6rem 0}
+html.panorama .gp .gp-book .gp-stats>div:first-child>*{font:600 1.48rem/1.42 var(--sans);color:#e9c896}
+html.panorama .gp .gp-book .gp-stats .same{color:#dfdfea}
+html.panorama .gp .gp-book .gp-stats .up{color:#98ebc0}
+html.panorama .gp .gp-book .gp-stats .dn{color:#ffad9b}
+html.panorama .gp .gp-caption{padding:.45rem 0;font-size:1.75rem}
+html.panorama .gp .gp-caption .delta{margin:0;font-size:1.95rem}
+html.panorama .gp .gp-caption b{font:700 2.1rem/1.35 var(--fig);color:#ffe3a1}
+html.panorama .gp .gp-book footer{display:flex;align-items:center;justify-content:flex-end;gap:1rem;border-top:1px solid #ddc69c66;padding-top:1.35rem;margin-top:1.35rem}
+html.panorama .gp .gp-book footer .pill{margin-left:auto}
+html.panorama .gp .gp-book footer .pask{width:100%;overflow-wrap:anywhere}
+@media(max-height:540px){
+ html.panorama .gp .gp-main{inset:6.5rem 2rem 1.2rem}
+ html.panorama .gp .gp-stage:before{height:55%;top:14%}
+ html.panorama .gp .gp-slots .plain{padding:.45rem .4rem;min-height:3.35rem}
+ html.panorama .gp .gp-item{padding-block:.5rem;grid-template-columns:5.4rem minmax(0,1fr) auto}
+ html.panorama .gp .gp-art{width:5.4rem;height:5.4rem}
+ html.panorama .gp .gp-book .gear-scan>div{padding:.3rem}
+}

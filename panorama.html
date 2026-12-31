@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="ui2 ui3" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>樱守之里 · 32∶9 全景版</title>
+<meta name="sakura:version" content="32∶9 全景版（39d3127）">
+<meta name="sakura:feedback" content="https://github.com/nisen0808-web/sakuramori-play/issues/new">
+<meta name="sakura:credits" content="panorama-credits.html">
+<link rel="manifest" href="app/panorama.webmanifest">
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<meta name="theme-color" content="#141a38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="樱守之里">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>
+// 打不开时说清原因，别让人对着“正在准备 3D 场景”干等
+function sakuraFail(t){var f=function(){var e=document.getElementById('load-txt');if(e)e.textContent=t};document.readyState==='loading'?addEventListener('DOMContentLoaded',f):f()}
+addEventListener('error',function(e){if(!window.__sakura&&e.message)sakuraFail('加载失败，请刷新再试。'+e.message)});
+(function(){
+  if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')))return sakuraFail('这个浏览器太旧，打不开游戏。请用新版 Chrome、Edge、Firefox，或 iOS 16.4 以上的 Safari');
+  try{var g=document.createElement('canvas').getContext('webgl2');if(!g)throw 0;var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){sakuraFail('浏览器没有开启 3D 加速（WebGL 2），打不开游戏。请换个浏览器，或在浏览器设置里打开硬件加速')}
+})();
+</script>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=39d3127" } }</script>
+<link rel="modulepreload" href="lib/three.module.js?v=39d3127">
+<link rel="modulepreload" href="js/panorama-game.js?v=39d3127">
+<link rel="icon" type="image/png" href="assets/icons/ui-shrine.png">
+<meta name="description" content="一款日式塔防加动作 RPG 的 3D 网页试玩版。从灯、影丸、葵、弁丸、山吹和朔六位守人中选择一位，白天采集建村，任意墙段装门，夜里守住樱守碑。对空靠弓櫓、冰灯笼、雷鼓台和箭楼。类似手游的塔防 ARPG。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Laila:wght@600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:dark;--ink:#f4efe8;--muted:#b9b3c8;--indigo:#141a38;--panel:rgba(16,18,40,.86);--pink:#ff9cc0;--red:#c8322a;--gold:#ffd84a;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--indigo);color:var(--ink);font:15px/1.45 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#view,#fx{position:fixed;inset:0}
+#view canvas{display:block;width:100%;height:100%}
+#fx{width:100%;height:100%;pointer-events:none}
+@keyframes expready{to{box-shadow:0 0 0 1px #ffe8a0,0 0 16px #ffd84a}}@keyframes lvface{0%{box-shadow:0 0 0 2px var(--kin),0 0 0 #ffd84a}25%{box-shadow:0 0 0 4px #ffe08a,0 0 28px #ffd84a}100%{box-shadow:0 0 0 2px var(--kin),0 3px 10px #000a}}@keyframes lvbadge{0%{transform:scale(1)}20%{transform:scale(1.9);background:#ffd84a;color:#3a2200}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes lvbar{0%,30%{background:#ffd84a}100%{background:#0009}}@keyframes bountybump{0%{color:#ffe9a8;transform:translateX(3px)}100%{transform:none}}
+body.mono #view{filter:grayscale(1) contrast(1.6) brightness(1.25)}
+@keyframes pulse{to{box-shadow:0 0 22px #ffd84a}}
+@keyframes ban{0%{opacity:0;transform:scale(1.4)}10%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+#cutin{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:7;background:radial-gradient(ellipse 30% 44% at 50% 42%,#ffb43c22,#0000 55%),radial-gradient(ellipse 38% 52% at 50% 44%,#0000 30%,#000000b8 72%,#000000e6)}
+#cutin .ci-bolt{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px #ffb43c) drop-shadow(0 0 14px #ff9a1a)}
+#cutin .ci-bolt polyline{fill:none;stroke:#fff3c4;stroke-width:3;stroke-linejoin:bevel;vector-effect:non-scaling-stroke}
+#cutin-name{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);white-space:nowrap;font:700 min(calc(var(--vw)*10.5),128px)/1 "Ma Shan Zheng","Noto Serif SC",serif;letter-spacing:.16em;padding-left:.16em;color:#ecebe4;text-shadow:3px 3px 0 #141414,-3px -3px 0 #141414,3px -3px 0 #141414,-3px 3px 0 #141414,0 3px 0 #141414,0 -3px 0 #141414,3px 0 0 #141414,-3px 0 0 #141414,0 10px 22px #000,0 0 36px #ffb43c66}
+#cutin-sub{position:absolute;left:50%;bottom:calc(15% - 34px);transform:translateX(-50%);white-space:nowrap;font:700 16px/1 "Noto Sans SC",sans-serif;letter-spacing:.4em;color:#ffe3a0;text-shadow:0 0 8px #000,0 1px 2px #000}
+#cutin.show{animation:cut 1.7s ease forwards}#cutin.show #cutin-name{animation:ciname 1.7s cubic-bezier(.2,1.3,.4,1) both}#cutin.show .ci-bolt{animation:cibolt 1.7s steps(1) both}
+@keyframes cut{0%{opacity:0}7%,80%{opacity:1}100%{opacity:0}}@keyframes ciname{0%{transform:translateX(-50%) scale(1.7);opacity:0;filter:blur(8px)}12%{transform:translateX(-50%) scale(.97);opacity:1;filter:blur(0)}18%,100%{transform:translateX(-50%) scale(1)}}@keyframes cibolt{0%,10%,22%,36%,52%,68%{opacity:1}6%,16%,30%,44%,60%{opacity:.35}80%,100%{opacity:0}}@keyframes call{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}70%{opacity:1}100%{opacity:0}}
+#hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 80px #f00;opacity:0}#hurt.show{animation:hurt .35s}
+@keyframes hurt{0%{opacity:.8}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#cutin.show,#cutin.show #cutin-name,#cutin.show .ci-bolt{animation-duration:.01s}}
+:root{--s:min(calc(calc(var(--vw)*100) / 1920),calc(calc(var(--vh)*100) / 1080))}
+@keyframes skflash{0%{box-shadow:0 0 0 calc(var(--s)*4) #fff,0 0 calc(var(--s)*30) #fff}100%{box-shadow:0 calc(var(--s)*4) calc(var(--s)*14) #000c}}
+@keyframes ultbreath{0%,100%{box-shadow:0 0 calc(var(--s)*8) #ffb84d88,0 calc(var(--s)*4) calc(var(--s)*14) #000c}50%{box-shadow:0 0 calc(var(--s)*34) #ffd84a,0 0 calc(var(--s)*60) #ffb84d88}}
+@keyframes combopop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes bcrack{0%{transform:translateX(0);filter:brightness(3)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}100%{transform:none;filter:none}}
+@keyframes shard{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+:root{--paper:#f3ead7;--vermil:#c8372d;--gold2:#d9a441;--sakura:#f2a7b8}
+@keyframes panelin{from{opacity:0;transform:translate(-50%,calc(-50% + 40px))}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes subflash{0%,30%{background:#ffd84a88;box-shadow:0 0 12px #ffd84a}100%{background:transparent}}
+@keyframes gofade{from{opacity:0}to{opacity:1}}
+@keyframes rays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes lgfall{from{transform:translateY(-20px)}to{transform:translateY(calc(var(--vh)*105)) translateX(40px)}}
+@keyframes pulse2{to{opacity:.4}}
+@keyframes scin{from{transform:translateX(80px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gainin{from{transform:translateX(-30px);opacity:0}}
+body.treelow::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px #c8372d;animation:heart .9s ease-in-out infinite;z-index:4}
+@keyframes heart{0%,100%{opacity:.35}15%{opacity:1}30%{opacity:.5}45%{opacity:.9}}
+@keyframes wsum{0%{opacity:0;transform:translate(-50%,-10px)}8%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+@keyframes starpop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+@keyframes panelin2{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fhit{0%,100%{transform:none}25%{transform:translateY(3px) scale(.96)}50%{transform:translateY(-2px)}}
+.fsparks{position:absolute;left:90px;bottom:40px;pointer-events:none}
+.fsparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd84a;box-shadow:0 0 8px #ff9a20;animation:spark .6s ease-out forwards;transform:rotate(var(--a)) translateX(0)}
+@keyframes spark{to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
+@keyframes nrpop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rwin{0%{opacity:0;transform:scaleY(.1)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+@keyframes rwflash{to{opacity:.45}}
+@keyframes rwshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes atio{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0;filter:blur(3px)}}
+@keyframes atink{from{transform:translate(-50%,-50%) scaleX(0)}to{transform:translate(-50%,-50%) scaleX(1)}}
+@keyframes atchar{from{transform:scale(2.2) translateY(-10px);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+#selbox{display:none;position:fixed;border:1.5px dashed #ffd56a;background:#ffd56a1a;z-index:29;pointer-events:none}
+body.tactical #goal-btn{display:none!important}
+:root{--washi:#f6ecd4;--washi-ink:#2a1c14;--seal:#c23b2e;--seal-deep:#8d241c;--kin:#e8c36a;--sumi:#1c1816}
+@keyframes ninhold{0%,99%{box-shadow:none}100%{box-shadow:0 0 0 calc(var(--s)*3) #f2c14e,0 0 calc(var(--s)*16) #f2c14e99}}
+@keyframes boonpulse{0%{box-shadow:0 0 0 0 #ffd84acc,0 3px 10px #0008}70%{box-shadow:0 0 0 14px #ffd84a00,0 3px 10px #0008}100%{box-shadow:0 0 0 0 #ffd84a00,0 3px 10px #0008}}
+body.booning #msgs{visibility:hidden}
+@keyframes msgin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes msgbump{50%{transform:scale(1.04)}}@keyframes callside{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
+body.touch .title-keys{display:none}
+body:not(.touch) .title-touch{display:none}
+@keyframes tuthl{0%,100%{box-shadow:0 0 0 2px #ffd84a,0 0 10px 2px #ffd84a88}50%{box-shadow:0 0 0 4px #fff3b8,0 0 26px 8px #ffd84acc}}
+</style>
+<link rel="stylesheet" href="css/ui2.css?v=39d3127">
+<link rel="stylesheet" href="css/guard.css?v=39d3127">
+<link rel="stylesheet" href="css/motion.css?v=39d3127">
+<link rel="stylesheet" href="css/avatar.css?v=39d3127">
+<link rel="stylesheet" href="css/show.css?v=39d3127">
+<link rel="stylesheet" href="css/ui3.css?v=39d3127">
+<link rel="stylesheet" href="css/opening.css?v=39d3127">
+<link rel="stylesheet" href="css/screen.css?v=39d3127">
+<link rel="stylesheet" href="css/desk.css?v=39d3127">
+<link rel="stylesheet" href="css/reprise-orders.css?v=39d3127">
+<link rel="stylesheet" href="css/campaign.css?v=39d3127">
+<link rel="stylesheet" href="css/knots.css?v=39d3127">
+<link rel="stylesheet" href="css/court.css?v=39d3127">
+<link rel="stylesheet" href="css/watch-advice.css?v=39d3127">
+<link rel="stylesheet" href="css/gear-scan.css?v=39d3127">
+<link rel="stylesheet" href="css/panorama-saga.css?v=39d3127">
+<link rel="stylesheet" href="css/panorama-gear.css?v=39d3127">
+<link rel="stylesheet" href="css/panorama-flanks.css?v=39d3127">
+<script>window.SAKURA_FILM_PARTS={"assets/opening/opening-cine.webm":{"chunk":3600000,"size":30538089},"assets/opening/opening-phone.mp4":{"chunk":3600000,"size":23552102},"assets/opening/opening-std.webm":{"chunk":3600000,"size":30350199},"assets/opening/opening-wide.webm":{"chunk":3600000,"size":30602441}}</script>
+</head>
+<body>
+<div id="view"></div>
+<canvas id="fx"></canvas>
+
+<div id="meter" data-raw hidden></div>
+<button id="full" data-gl="full" aria-label="全屏" hidden>全屏</button>
+<div id="opening" hidden>
+  <div class="op-film"></div>
+  <div class="op-gate"><b>樱守之里</b><p>正在载入…</p></div>
+  <div class="op-say" aria-live="polite"></div>
+  <div class="op-ctl"><button class="op-snd"></button><button class="op-skip">跳过<kbd>Esc</kbd></button></div>
+</div>
+<script>
+// 第一次打开先盖上片头（js/opening.js 载好后接手）。看过了、系统开着“减弱动态效果”、从失败页直接接着玩、自动检查时不放
+try {
+  if (!(window.parent!==window && new URLSearchParams(location.search).has('sakuraRehearsal')) && !localStorage.getItem('panorama:sakuramori-opening-v1') && !sessionStorage.getItem('panorama:sakura:restart') && !matchMedia('(prefers-reduced-motion: reduce)').matches && (!navigator.webdriver || window.SAKURA_OPENING === 'on')) {
+    const o = document.getElementById('opening'); o.hidden = false;
+    const skip = o.querySelector('.op-skip');
+    skip.onclick = () => { o.hidden = true; try { localStorage.setItem('panorama:sakuramori-opening-v1', '1'); } catch {} };
+    // 片头模块接手时会撤掉这个临时监听。
+    o.earlyEsc = (e) => { if (!o.hidden && e.code === 'Escape') skip.click(); };
+    addEventListener('keydown', o.earlyEsc);
+  }
+} catch {}
+</script>
+<div id="title">
+  <button id="title-set" data-gl="cog" aria-label="设置">设置</button>
+  <button id="title-film">片头</button>
+  <div class="sato-mark" aria-hidden="true"><i></i>一枝樱　 一村人</div>
+  <h1>樱守之里</h1>
+  <p>白日结缘建村，入夜并肩守碑。</p>
+  <div id="load"><div id="load-bar"></div></div>
+  <div id="load-txt">正在准备 3D 场景…</div>
+  <div id="title-btns"><button id="b-new">启程</button><button id="b-cont">继续</button></div>
+  <div id="pick" hidden></div>
+  <p class="muted title-keys"><span data-k="up">W</span><span data-k="left">A</span><span data-k="down">S</span><span data-k="right">D</span> 移动　<span data-k="attack">J</span> 攻击　<span data-k="jump">空格</span> 跳　<span data-k="interact">E</span> 交互　右键拖动转镜头　<span data-k="help">H</span> 查看全部按键</p>
+  <p class="muted title-touch">左手摇杆移动，右手点按出招，拖空地转镜头</p>
+  <p id="title-foot" hidden></p>
+</div>
+
+<div id="day2" class="hud"><b id="day">第 1 天</b><span id="wx"></span><span id="phase"></span><span id="bounty"></span><span id="spirit" hidden></span></div>
+<div id="stat" class="hud">
+  <div id="buffs"></div>
+  <div id="face"><b id="lv">1</b></div>
+  <div class="bars">
+    <b id="hname">灯</b>
+    <div class="bar" id="hp" data-tip="生命"><i id="hp-lag"></i><i id="hp-fill"></i><i id="hp-sh"></i><span id="hp-txt"></span></div>
+    <div class="bar" id="mp" data-tip="气力｜放技能和忍术要用，会自己慢慢回；甘酒、温泉、茶屋能回满"><i id="mp-fill"></i><span id="mp-txt"></span></div>
+    <div class="bar" id="exp" data-tip="经验｜打怪攒在钱袋里，回樱守碑旁或天亮时入账，够了就升级"><i id="exp-pend"></i><i id="exp-fill"></i><span id="exp-txt"></span></div>
+  </div>
+</div>
+<div id="party" class="hud">
+  <button class="mem" id="m-stele" data-menu="shrine"><span><b id="tree-txt">樱守碑</b><u id="tree"><i id="tree-fill"></i></u></span><img src="assets/icons/bld-stele.png" alt=""></button>
+  <button id="vill" data-tip="村况与战报｜按 {{report}} 也能打开"></button>
+  <button class="mem" id="m-pet" data-menu="pet"><span><b><span id="pet-name">小豆</span> <em id="pet-lv"></em></b><small id="pet-mode"></small><u class="xp"><i id="pet-xp"></i></u><u class="xp php"><i id="pet-hp"></i></u></span><img src="assets/icons/pet-shiba.webp" alt=""></button>
+  <button class="mem" id="m-pet2" hidden data-menu="pet2"><span><b><span id="pet2-name"></span> <em id="pet2-lv"></em></b><small id="pet2-mode"></small><u class="xp"><i id="pet2-xp"></i></u><u class="xp php"><i id="pet2-hp"></i></u></span><img src="assets/icons/pet-shiba.webp" alt=""></button>
+  <button id="goal-btn"><i class="bd" data-gl="moon"></i><span id="goal-txt">开始守夜</span><kbd class="cap" data-k="night">N</kbd></button>
+</div>
+<div id="nightres"></div>
+<div id="buildbar"></div>
+<div id="placehint"></div>
+<div id="touch-place"><button data-action="rotate">旋转</button><button data-action="confirm">放下</button><button data-action="cancel">取消</button></div>
+<div id="gather" hidden><b></b><div><i></i></div></div>
+<div id="cmdbar" class="hud"><span id="cmd-sel">全部守卫</span><button data-cmd="all">全选</button><button data-cmd="shape" title="切换阵型并点地面驻守">横阵 ↻</button><button data-cmd="hold">驻守</button><button data-cmd="focus">集中攻击</button><button data-cmd="retreat">撤退</button><button data-cmd="patrol">巡逻</button><span id="cmd-tip">拖动框选守卫，再下命令</span></div><div id="selbox"></div>
+<canvas id="minimap" title="切换俯瞰 V" role="button" tabindex="0" aria-label="切换俯瞰视角" class="hud" width="320" height="320"></canvas>
+<div id="guidearrow" class="hud" hidden><i></i><b></b></div>
+<button id="compass" class="hud off" data-tip="镜头回正｜右键或中键拖动转镜头，上下拖调俯仰，{{camL}} 和 {{camR}} 也能转，滚轮缩放" aria-label="镜头回正"><b>北</b></button>
+<div id="activity" class="hud"><ul id="act-goals"></ul><button id="act-req" hidden></button></div>
+<div id="feedbox" class="hud"><div id="feed"></div></div>
+
+<nav id="dock" class="hud">
+  <button id="buildbtn" data-gl="hammer" data-tip="建造｜{{build}}" aria-label="建造"></button>
+  <button data-menu="char" data-gl="gear" data-tip="装备｜{{gear}}" aria-label="装备"></button>
+  <button data-menu="bag" data-gl="bag" data-tip="背包" aria-label="背包"></button>
+  <button data-menu="skill" data-gl="skill" data-tip="技能" aria-label="技能"></button>
+  <button data-menu="guard" data-gl="spirit" data-tip="背后灵" aria-label="背后灵"></button>
+  <button data-menu="req" data-gl="req" data-tip="委托" aria-label="委托"></button>
+  <button data-menu="class" data-gl="book" data-tip="图鉴" aria-label="图鉴"></button>
+  <button id="gear" data-gl="menu" data-tip="菜单｜Esc" aria-label="菜单（Esc）"></button>
+</nav>
+<div id="skills" class="hud">
+  <button class="sk" id="atk" data-act="attack" aria-label="普攻 J"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="atk-cdt"></span><b class="nm" id="atk-name">普攻</b><span class="caps"><kbd class="cap" data-k="attack">J</kbd></span></button>
+  <button class="sk" id="charge" data-act="charge" data-tip="蓄力重击｜按住 {{charge}}，金光亮时松开" aria-label="蓄力重击"><span class="face2"><u></u><strong>蓄</strong></span><span class="caps"><kbd class="cap" data-k="charge">,</kbd></span></button>
+  <button class="sk" id="jump" data-act="jump" aria-label="跳 空格"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="jump-cdt"></span><b class="nm" id="jump-name">跳</b><span class="caps"><kbd class="cap" data-k="jump">空格</kbd></span></button>
+  <button class="sk" id="guard" data-act="guardian" aria-label="背后灵 F"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="guard-cdt"></span><b class="nm" id="guard-name">背后灵</b><span class="heat"></span><span class="caps"><kbd class="cap" data-k="guardian">F</kbd></span></button>
+  <button class="sk" id="defend" data-act="defend" aria-label="防御 L"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="defend-cdt"></span><b class="nm" id="defend-name">防御</b><span class="caps"><kbd class="cap" data-k="defend">L</kbd></span></button>
+  <button class="sk" id="skill" data-act="skill" aria-label="技能 K"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="skill-cdt"></span><b class="nm" id="skill-name">技能</b><span class="caps"><kbd class="cap" data-k="skill">K</kbd></span></button>
+  <button class="sk" id="skill2" data-act="skill2" aria-label="技能 I"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="skill2-cdt"></span><b class="nm" id="skill2-name">技能</b><span class="caps"><kbd class="cap" data-k="skill2">I</kbd></span></button>
+  <button class="sk" id="nin" data-act="jutsu" aria-label="忍术 O"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="nin-cdt"></span><b class="nm" id="nin-name">忍术</b><span class="caps"><kbd class="cap" data-k="jutsu">O</kbd></span></button>
+  <button class="sk" id="ult" data-act="ultimate" aria-label="奥义 U"><span class="face2"><u></u><i class="ic"></i></span><span class="cdt num" id="ult-cdt"></span><b class="nm" id="ult-name">奥义</b><span class="caps"><kbd class="cap" data-k="ultimate">U</kbd></span></button>
+</div>
+<button id="use" class="hud" data-act="interact" data-gl="hand" aria-label="交互"></button>
+<div id="quick" class="hud"></div>
+<div id="petcmd" hidden><button data-pm="follow">跟随<kbd class="cap">1</kbd></button><button data-pm="stay">待命<kbd class="cap">2</kbd></button><button data-pm="attack">出击<kbd class="cap">3</kbd></button><button data-pm="gather">采集<kbd class="cap">4</kbd></button></div>
+<div id="slay" class="hud"><i id="slay-name"></i><strong id="slay-n"></strong><em>斩</em><u></u></div>
+<div id="combo"><b id="combo-n"></b><span id="combo-d"></span><em id="combat-cue"></em></div>
+<div id="bossbar"><div class="bport" id="boss-port"></div><div class="bmain"><div class="bname"><span id="boss-name"></span><span id="boss-res"></span><em id="boss-x"></em></div><div class="btrack" id="boss-track"><div class="blag" id="boss-lag"></div><div class="bfill" id="boss-fill"></div><span id="boss-hp"></span></div><div class="barmor" data-tag="护甲"><i id="boss-armor"></i></div></div></div>
+<div id="stick" class="hud"><div id="knob"></div></div>
+<div id="prompt"></div>
+<div id="cutin"><svg class="ci-bolt" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="50,40 44,33 46,28 39,20 41,14 34,4"/><polyline points="51,42 58,35 56,29 64,22 62,15 70,5"/><polyline points="48,46 40,47 36,43 27,46 22,41 10,44"/><polyline points="53,46 61,48 65,44 74,47 79,42 92,45"/><polyline points="47,50 41,57 43,62 35,68"/><polyline points="54,50 60,56 58,62 66,69"/></svg><div id="cutin-name"></div><div id="cutin-sub"></div></div>
+<div id="skillcall"></div>
+<div id="hurt"></div>
+<div id="panel"><header class="tb"><span class="em" id="panel-em"></span><h2 id="panel-title"></h2><span class="purse" id="panel-purse"></span><button class="x" id="panel-close" data-gl="x" aria-label="关闭"></button></header><div id="panel-body"></div></div>
+<div id="dialog"><div id="dlg-name"></div><div id="dlg-text"></div><small>点一下或按 Esc 关闭</small></div>
+<div id="help"><div data-say>
+  <h2>怎么玩</h2>
+  <p><b>守村的一天</b>　白天不限时，去墙外砍树、采石、翻废屋，打来的钱、妖骨和经验先进钱袋，回樱守碑旁才入账，倒下会撒掉一半。血条下面那条细的是经验，「待入账」是还在钱袋里的，回碑旁入账就升级。每讨伐 10 只小怪必出一只小首领「赤鬼头目」，每 50 只必出一只大首领「酒吞童子」（灯、塔、村民、宠物打死的都算，左上角写着还差几只）。白天出来的在你附近的野地里，走近才动手；夜里出来的跟着那一波杀进来。打倒保底掉好装备和大量妖骨、玉钢。任意一段空墙位都能装门，村里至少留一扇门。准备好按 {{night}} 守夜。守住了天亮自动存档；樱守碑碎了可以按当前布防再守这一夜，入夜前保存成功时，也能读回开战前的存档。</p>
+  <p><b>重击与追击</b>　按住 {{charge}} 或屏幕上的「蓄」，金光亮起再松手。满蓄重击能破防挑空，背靠城墙的妖怪被撞上墙时会露出破绽。也可防御时按住普攻，翻滚或施法结束后接蓄力。打中的普攻接技能，整套技能威力提升 25%。空斩命中再按普攻可使出落樱击。装备页的「武器流派」能给一招换节奏和威力。白天菜单里的「首领演武」可以反复练首领的招式，村里时间暂停，不耗东西也没有奖励。</p>
+  <p><b>刀与身法</b>　点按或长按 {{attack}} 连攻三段，第三击能打断巨鬼蓄力。{{skill}}、{{skill2}} 各装一招职业技能，在「技能」里查看已学会的招式并换招。用 {{defend+}} 施展职业防御。修验者按住挡、挡住一下接着按攻击是见切；忍者点一下翻滚，滚完下一刀必定会心；阴阳师点一下放符盾，替你挡一段伤害；退魔师按住金刚身，四面减伤、把身边的妖怪引过来。山吹和朔的防御见下方。{{jump}}起跳，空中按 {{attack}} 转身空斩，能砍到天上盘旋的鸦天狗。道场习得返刀，食堂用餐强化攻击。对空还可以靠弓櫓、冰灯笼、雷鼓台和箭楼；大筒打不到天上。躲开红圈，石墙能挡翻墙河童。</p>
+  <p><b>山吹·巫</b>　敲手鼓指挥两只宠物。按 {{defend+}}「召回」，宠物会回到脚边，替你挡住接下来 1.5 秒的攻击。倒下的伙伴也会被带回来，趁机救起它。</p>
+  <p><b>朔·鬼</b>　独自出村会持续掉血，击败妖怪后收集血珠续命。按 {{defend+}}「记仇」，接下来 3 秒的伤害先记账。随后 4 秒内每打中一次抵掉四分之一，击败一只就全部抵消，到期再扣余下的血。</p>
+  <p><b>护阵与重守</b>　在碑旁击中敌人、精准防御或打断攻城蓄力都能补充护阵，倒地会清空护阵。按 {{report}} 看战报，点「整夜伤碑最多」能回看这种敌人对石碑伤害最高的一击。守城前或波间可以换阵，城墙先破就试试「固守城门」，漏怪伤碑就选「死守石碑」。</p>
+  <p><b>每天出村</b>　清晨村外冒出三处地方，一天只来得及去两处，左上角「出村」写明报酬、能带路。端掉妖怪巢，今夜那个方向的妖怪少三成；救回被困的工匠，有空床就住下，还自带铺子；宝箱守得越严，装备越好。</p>
+  <p><b>升级三选一</b>　第 1 夜开打前得到第一样，之后每升一级再得一样，整局有效。有强化可选时，右边会亮一枚金色的「强化待选」牌子，点它或按 {{boons}} 打开选择栏；打开时游戏暂停，不限时。不急的话先接着玩，次数会攒着。挑过的在「技能」里看。小首领掉「重抽」，大首领给一次更强的「极」。</p>
+  <p><b>村民与救援</b>　酒馆招人，民居给床位。白天跟村民交谈、接委托。救过的村民可能会把经历告诉邻居。村里有货摊时，成了家的村民可以开家族商铺（背包木材 4、石料 2，店主出 3 文进货），之后白天每天能和他家合办一件事：派商队、修引水渠（提水灭火更快），或每三天办一次迎灯会（在村的人士气上升）。商队出发后，去指定城门外找金旗货车，靠近后随车走完全程，收货时多得一份。靠近倒地的村民按 {{interact}} 救助，医馆能集中救治，温泉能恢复状态。</p>
+  <p><b>小镇长大</b>　繁荣度 = 人口 ×2 + 所有设施等级之和。第一次到 10 碑前点灯，夜里碑旁 8 米内的妖怪不再狂暴；到 25 南边路口立牌坊，每天清晨有香火钱，酒馆多来一位应征者；到 45 牌坊下开市集，货摊九折、士气每天 +5；到 70 镇外种满樱树，樱守碑血量上限 +20%。长出来的不会再收回。</p>
+  <p><b>战况</b>　点小地图或按 {{tactics}} 俯瞰塔的射程和战线，点地面标记，战斗继续。靠近破口按 {{interact}} 用木材抢堵。身边有几样东西时，右边会列出来：滚轮换，{{interact}} 确认，也可以直接点那个人或房子。点右边石碑头像或按 {{report}} 回看战报和定位待修处。</p>
+  <p><b>采集与前哨</b>　墙外有带金圈的小采集点，采完会倒下，过一会儿在别处再长出来；也有林场、石场、铁砂矿，采空了天亮恢复一半。靠近按 {{interact}} 采集。樵夫小屋、石切场、铁砂炉要建在对应资源点旁边，村里有完好的仓库就天亮自动收货。</p>
+  <p><b>建造与防守</b>　按 {{build}} 打开防御、攻击、生产三页。{{turn}} 旋转，左键放下，Esc 取消；建好的房子在面板里点「转向」原地转 90°。沿墙放塔，让射程覆盖墙外。靠近塔按 {{interact}} 升级或出售，守夜用灵力建的新塔不折现。走到墙边按 {{interact}} 建篱笆、升级、修补或装门，夜里不能拆墙。</p>
+  <p><b>装备和背包</b>　背包开局 30 格，身上穿的、木石和玉钢不占格，同类材料叠一格；建仓库每级多 10 格，货摊能加大背囊。格子满了，装备会留在地上，天亮由村民收进拾物箱。装备和材料只在货摊卖；强化、锻造、附魔、分解只在铁匠铺做。捡到稀世以上的东西，右边会弹一张卡，比身上强的可以直接换上。身上有 10 个位置：武器、头部、肩部、身上、手部、腰带、脚上、挂件、饰品、道具，每个位置三种样式，各有特长，写在装备说明里。同一套穿两件有加成，穿四件换一种打法，十个位置够凑两套四件。每把武器带一个特效，铁匠铺吃掉一把同款能精炼，特效更强，最高 5 阶。装备页右下能存两套搭配，点一下整套换上。每个职业有三种武器，打法不同，铁匠铺能把锻造的那把改打成别的样子。装在道具格的焙烙玉、烟玉、法螺贝按 {{tool}} 使用，用不完，用过要等一会儿。</p>
+  <p><b>物理和忍术</b>　伤害只分两种：刀砍、弓箭、大筒是物理；忍术、符咒、狐火、冰灯笼、雷鼓台是忍术。妖怪挨了打，血条旁会标「物抗 / 忍抗 / 物弱 / 忍弱」，砍不动就换忍术。{{jutsu}} 放忍术，{{jutsuNext}} 换招，等级到了自动学会：火遁（1 级）、风遁（2 级，加速）、雷遁（3 级，追天上的）、土遁（4 级，减伤）、烟遁（5 级，让妖怪打空）。铁匠铺能给刀附魔（炎、雷、霜），每一刀追加一下忍术伤害。</p>
+  <p><b>樱守碑</b>　按 {{interact}} 存档或升阶。第 2 天起，入夜前可以在这里立一个誓：自己把今晚弄难一点，守住了多拿强化。升阶能多建塔，也会立刻引来一波攻城。开局选定的守人不能换。</p>
+  <p><b>背后灵</b>　开局送一位，按 {{guardian}} 叫到背后，再按收回。叫出来先花 10 点蓝条，之后每秒扣 2.5，这期间蓝条不自己回，它收掉一只妖怪还回 6 点。你在打谁它就跟着打谁，扑出去时挨的打有一半算在你身上，被首领的大招打中会散掉，要等一会儿才能再叫。每个角色带一位，白天在「背后灵」里换。新的靠拆灵卡：货摊每天卖 5 张，妖怪偶尔会掉。</p>
+  <p><b>六位守人</b>　灯·修验者持刀格挡，影丸·忍者翻滚反击，葵·阴阳师用符术远攻，弁丸·退魔师引敌护村，山吹·巫指挥双宠，朔·鬼独行作战。开局选定一位，职业不能换，等级、装备、附魔都跟着这位守人走。</p>
+  <p><b>夜相：</b>第 4 夜满月、第 8 夜雷雨。第 6、7、9 夜是浓雾、血月、鸦群，先后每局不同。白天就会预告，场面也会跟着变。</p>
+  <p><b>操作：</b>{{up}} {{left}} {{down}} {{right}} 移动（方向跟着镜头），{{attack+}}连斩（第三下最重；上一刀命中后马上接下一刀，伤害更高），{{skill}}、{{skill2}} 两招技能（普攻命中后按可以直接取消收招接技能），{{defend+}}防御，{{quick1}}、{{quick2}} 吃东西，{{tool}} 用道具，{{jump}}跳（空中按 {{attack}} 空斩），{{jutsu}} 忍术、{{jutsuNext}} 换招，{{ultimate}} 奥义（攒满后），{{heavy}} 吃团子，{{interact}} 交互，{{gear}} 角色。这些键和鼠标右键放哪一招，都能在「设置」的「键位和鼠标右键」里改。镜头：右键或中键拖动转（左右拖转方向、上下拖调俯仰），{{camL}}、{{camR}} 也能左右转，滚轮缩放，点小地图旁的罗盘或中键单击回正（俯仰一起回正）。点一下关闭。</p>
+</div></div>
+
+<script type="module" src="js/panorama-game.js?v=39d3127" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
+</body>
+</html>

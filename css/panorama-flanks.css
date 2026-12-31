@@ -1,0 +1,70 @@
+﻿/* 每块都留在 HUD 之外。按视口高度定字号，不跟地图缩放或渲染倍率一起变动。 */
+#panorama-flanks{display:none}
+html.panorama body.playing #panorama-flanks:not([hidden]){
+  --wing:min(calc(var(--vh)*37),calc(var(--side) - var(--vh)*3));
+  --gap:calc((var(--side) - var(--wing)) / 2);
+  --leaf:#9fdec9;--ember:#ff9785;--gold:#f1cd87;
+  display:block;position:fixed;inset:0;z-index:5;pointer-events:none;user-select:none;
+  color:#fff8ea;font:600 clamp(12px,calc(var(--vh)*1.94),50px)/1.5 var(--sans,sans-serif);
+  font-variant-numeric:tabular-nums
+}
+#panorama-flanks *{box-sizing:border-box;pointer-events:none}
+#panorama-flanks section{
+  --accent:var(--leaf);
+  position:absolute;top:50%;transform:translateY(-50%);width:var(--wing);
+  padding:.9em 1em .85em;border-radius:.54em;background:linear-gradient(147deg,#172333e8,#101728df 68%,#1e2333ce);
+  border:1px solid #d6b77a80;box-shadow:inset 0 0 0 .17em #10162655,0 .36em 1.2em #090c1847;
+  overflow:hidden;isolation:isolate
+}
+#panorama-folk{left:var(--gap)}
+#panorama-front{right:var(--gap)}
+#panorama-flanks [data-tone="danger"]{--accent:var(--ember)}
+#panorama-flanks [data-tone="gold"]{--accent:var(--gold)}
+#panorama-flanks [data-tone="calm"]{--accent:var(--leaf)}
+#panorama-flanks section::before{
+  content:"";position:absolute;inset:0 0 auto;height:3.3em;z-index:-1;
+  background:var(--nami) center top/3.5em auto;opacity:.19
+}
+#panorama-flanks section::after{
+  content:"";position:absolute;top:.72em;left:0;width:.18em;height:1.6em;
+  border-radius:0 .2em .2em 0;background:var(--accent)
+}
+#panorama-flanks .pw-head{display:flex;align-items:center;gap:.48em;margin-bottom:.7em}
+#panorama-flanks .pw-head svg{width:1.36em;height:1.36em;fill:var(--accent)}
+#panorama-flanks .pw-head strong{font-size:1.13em;font-weight:800;letter-spacing:.08em}
+#panorama-flanks .pw-head small{margin-left:auto;font-size:.95em;color:var(--accent)}
+#panorama-flanks .pw-count{
+  display:grid;grid-template-columns:repeat(3,1fr);align-items:center;
+  padding:.55em 0;background:#090e1980;border-radius:.3em;box-shadow:inset 0 0 0 1px #e6d5af20
+}
+#panorama-flanks .pw-count div{text-align:center}
+#panorama-flanks .pw-count div+div{border-left:1px solid #e6d5af26}
+#panorama-flanks .pw-count b{display:block;font-size:1.48em;line-height:1.1;font-weight:700}
+#panorama-flanks .pw-count span{font-size:.91em;color:#ded7c9;white-space:nowrap}
+#panorama-folk[data-tone="danger"] .pw-count div:last-child b,
+#panorama-front .pw-detail b{color:var(--accent)}
+#panorama-flanks .pw-list,#panorama-flanks .pw-detail{height:6.65em;margin-top:.45em}
+#panorama-flanks .pw-list{display:grid;height:auto;grid-auto-rows:2.22em}
+#panorama-flanks .pw-list div:has(span:empty){display:none}
+#panorama-flanks .pw-list div{display:flex;align-items:center;gap:.4em;min-width:0}
+#panorama-flanks .pw-list div:has(span:not(:empty))::before{
+  content:"";width:.36em;height:.36em;margin:0 .22em 0 .15em;background:var(--accent);
+  transform:rotate(45deg);flex-shrink:0
+}
+#panorama-flanks .pw-list div+div:has(span:not(:empty)){border-top:1px solid #d6c5a724}
+#panorama-flanks .pw-list b{margin-left:auto;color:var(--accent);font-weight:600;max-width:66%}
+#panorama-flanks .pw-list :is(b,span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panorama-flanks .pw-detail{display:flex;align-items:center;gap:.7em}
+#panorama-flanks .pw-map{width:46%;height:100%;flex-shrink:0;fill:#f7d49e}
+#panorama-flanks .pw-map text{font:700 14px var(--sans,sans-serif);text-anchor:middle;fill:#f3ead8}
+#panorama-flanks .pw-wall{stroke-width:6;stroke:#ffffff38}
+#panorama-flanks .pw-wall[data-tone="built"]{stroke:var(--leaf)}
+#panorama-flanks .pw-wall[data-tone="weak"]{stroke:var(--gold)}
+#panorama-flanks .pw-wall[data-tone="open"]{stroke:#a0c9fb}
+#panorama-flanks .pw-wall[data-tone="lost"]{stroke:var(--ember);stroke-width:7}
+#panorama-flanks .pw-dot[data-tone="off"]{fill:none}
+#panorama-flanks .pw-dot[data-tone="enemy"]{fill:#ff6948;stroke:#ffc1a4;stroke-width:.7}
+#panorama-flanks .pw-dot[data-tone="next"]{fill:var(--gold)}
+#panorama-flanks .pw-detail div{display:flex;flex-direction:column;gap:.22em;min-width:0}
+#panorama-flanks .pw-detail span{font-size:.94em;line-height:1.4;white-space:pre-line;color:#eee4d4}
+#panorama-flanks .pw-detail b{font-weight:700}
