@@ -1,0 +1,35 @@
+/* 复盘准备和结果共用同一张部署卡。竖握手机时也用旋转后的安全高度。 */
+#drill-stage.reprise:not([data-round="playing"]) .drill-cue{display:none}
+#drill-stage.reprise .reprise-prompt{
+  bottom:5%;width:min(92%,34em);max-height:calc(var(--vh)*95 - 4.8em);
+  overflow:auto;touch-action:pan-y;overscroll-behavior:contain
+}
+#drill-stage.reprise .reprise-prompt p{white-space:pre-line;line-height:1.4;font-size:.9em}
+#drill-stage.reprise .reprise-prompt button{min-height:2.5em;padding:.35em .9em;touch-action:manipulation}
+#drill-stage.reprise :is(.reprise-options,.reprise-run,.reprise-mark){
+  display:flex;align-items:center;justify-content:center;gap:.45em
+}
+#drill-stage.reprise .reprise-mark{
+  border-block:1px solid #b8d2ee35;padding:.28em 0;margin:.35em 0 .55em;
+  color:#ffd2b8;font-variant-numeric:tabular-nums
+}
+#drill-stage.reprise [data-mark]{flex:1;font-size:.95em}
+#drill-stage.reprise .reprise-mark button{border:0;background:#46608366;min-width:2.5em}
+#drill-stage.reprise .reprise-mark button:disabled{opacity:.28}
+#drill-stage.reprise [data-order]{flex:1;border-radius:.6em;border-color:#6f8aae;color:#e4efff}
+#drill-stage.reprise [data-order][aria-pressed="true"]{color:#8ef5db;border-color:#77dcc7;background:#1c484c}
+#drill-stage.reprise [data-hint]{color:#c1d6ef;margin:.5em 0 .75em;font-size:.9em;min-height:2.9em}
+#drill-stage.reprise [data-command]{position:absolute;right:2%;top:calc(4% + 3.8em);padding:.4em .68em;border-radius:.5em;background:#101835dc;color:#9ae9db}
+#drill-stage.reprise button:focus-visible{outline:2px solid #9ae9db;outline-offset:2px}
+@media (max-height:500px),(orientation:portrait) and (pointer:coarse) and (max-width:600px){
+  #drill-stage.reprise{font-size:13px}
+  #drill-stage.reprise header{top:1%}
+  #drill-stage.reprise .reprise-prompt{width:min(92%,42em);bottom:2%;max-height:calc(var(--vh)*97 - 46px);padding:.6em 1em}
+  #drill-stage.reprise .reprise-prompt p{margin:.3em 0}
+  #drill-stage.reprise .reprise-mark{margin:.35em 0;padding:.2em 0}
+  #drill-stage.reprise [data-hint]{min-height:0;margin:.4em 0}
+}
+@media(max-width:560px) and (pointer:fine){
+  #drill-stage.reprise .reprise-prompt button{padding:.4em .55em}
+  #drill-stage.reprise [data-command]{top:20%;font-size:.8em}
+}

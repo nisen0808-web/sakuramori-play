@@ -1,0 +1,49 @@
+.knots-open,.knots button{font:inherit;line-height:1.5;cursor:pointer;border-radius:8px;padding:9px 13px;border:1px solid #f2bbaf55;color:#ffe8c9;background:#4d303e}
+.knots-open{display:block;width:100%;margin:9px auto;text-align:left;font-weight:700;letter-spacing:.06em;background:linear-gradient(115deg,#513043,#31273a)}
+.knots-open::before{content:'✿';color:#ff9db7;margin-right:.6em}
+.knots{color:#ffe9d3;line-height:1.55;max-width:840px;margin:auto;--ink:#ffc7ce}
+.knots header{position:relative;overflow:hidden;padding:16px 20px;border-radius:12px;border:1px solid #ffc8bd54;background:radial-gradient(circle at 92% 100%,#97496c66,transparent 40%),linear-gradient(125deg,#512836,#2c2039)}
+.knots header::after{content:'✿';font-size:112px;position:absolute;right:4px;bottom:-64px;color:#ffd0dc18;pointer-events:none}
+.knots header strong{font-size:1.42em;letter-spacing:.12em}
+.knots header span{margin-left:1.2em;color:#ffc8c3}
+.knots p{margin:.5em 0 0}
+.knots h3{font-size:1.05em;margin:1em 0 .45em;color:#ffdfaf}
+.knots small{display:block;color:#d9d2d7;font-size:.94em}
+.knots button{text-align:left;min-height:40px}
+.knots button:hover:enabled,.knots button.chosen,.knots-open:hover{border-color:var(--ink,#ffc7ce);background:#61354a}
+.knots button:disabled{opacity:.64;cursor:default}
+.knots button:focus-visible,.knots-open:focus-visible{outline:2px solid #fff}
+.knot-people{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.knot-people button{flex:1 0 auto;border-left:4px solid var(--ink);color:var(--ink)}
+.knot-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.knot-lines :is(p,h3){grid-column:1/-1;margin-bottom:0}
+.knot-lines button{background:#302d41}
+.knot-lines b{color:#ffd2ce}
+.knot-story{display:flex;align-items:center;gap:20px;padding:16px;background:#112535;border-radius:16px}
+.knot-story canvas{width:min(38%,206px);height:auto}
+.knot-story p{white-space:pre-line;font-weight:600;margin:0 0 8px}
+.knot-story button,.knot-inherit button{padding:6px 10px;margin:6px 5px 0 0}
+.knot-inherit{background:#2b3644;margin:10px 0;padding:10px 14px;border-radius:8px}
+@media(max-width:630px){.knot-lines{grid-template-columns:1fr}.knot-story{flex-direction:column}.knot-story canvas{width:60%}}
+@media(max-height:500px){.knots button,.knots header{padding:6px 10px}.knots h3{margin:.4em 0 0}.knot-lines p{margin-top:0}}
+
+#panel-body .knots button{display:block;white-space:normal;word-break:normal;line-height:1.4}
+#panel-body .knots button b{display:block;white-space:nowrap}
+#panel-body .knots .knot-story button,#panel-body .knots .knot-inherit button{display:inline-block}
+#panel-body .knots button small{display:block;white-space:normal;line-height:1.45;margin-top:4px;font-weight:400}
+#panel-body .knots button:disabled{opacity:.8}
+.night-lab[open]{position:fixed;display:grid;grid-template-rows:auto 1fr auto;inset:0;margin:0;border:0;padding:0;color:#ffe4c7;background:#171c31;width:calc(var(--vw)*100);height:calc(var(--vh)*100);left:var(--sl);top:var(--st);max-width:none;max-height:none;overflow:hidden;font-size:14px}
+.night-lab::backdrop{background:#171c31}
+.night-lab header,.night-lab footer{padding:5px 12px;display:flex;align-items:center;gap:12px;justify-content:center}
+.night-lab footer{background:#3a2634}
+.night-lab header span{flex:1}
+.night-lab header button{color:#f9f2de;border-radius:8px;padding:6px 12px;background:#513747;border:1px solid #ac757a;font-size:inherit}
+.night-lab .trial-body{overflow:hidden;min-height:0}
+.night-lab iframe{border:none;display:block;width:100%;height:100%;background:#0d1120}
+@media(max-height:460px),(max-width:600px){.night-lab[open]{font-size:12px}.night-lab header,.night-lab footer{gap:7px;padding:2px 6px}.night-lab header button{padding:5px 8px;flex-shrink:0}}
+
+#panel-body .knots input[readonly]{background:#162338;width:100%;padding:.6em;color:#eee3d5;border:1px solid #c69a7566;border-radius:6px;margin-top:.65em;font-size:inherit;user-select:text}
+#panel-body .knots .knot-lines button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:600px){
+ .night-lab[open]{transform-origin:0 0;left:calc(var(--H) - var(--st));top:var(--sl);transform:rotate(90deg);margin:0}
+}
