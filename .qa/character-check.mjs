@@ -75,15 +75,16 @@ try {
       }
     };
     let visits = 0;
-    const notes=[], responses=[];
+    const notes=[], responses=[], failed=[];
     let stage='title';
     page.setDefaultTimeout(50000);
-    page.on('console',msg=>{if(msg.type()==='error'&&notes.length<5)notes.push(msg.text().slice(0,160))});
+    page.on('console',msg=>{if(msg.type()==='error') {notes.push(msg.text().slice(0,220)); if (notes.length>6)notes.shift();}});
+    page.on('requestfailed',r=>{if(r.url().startsWith(base)||r.url().startsWith('blob:'))failed.push([r.url().split('?')[0].slice(0,120),r.failure()?.errorText]);});
     page.on('response',r=>{if(r.url().startsWith(base)){responses.push(r.url().slice(base.length).split('?')[0]);if(r.status()>=400)missing.add(responses.at(-1))}});
     page.on('pageerror', e => errors.push(e.message.slice(0,140)));
     page.on('crash', () => errors.push('crashed'));
     page.on('framenavigated', frame => { if (frame===page.mainFrame()) visits++; });
-    await ctx.route('**/*', async route => {
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1:)/, async route => {
       const url = route.request().url();
       if(url.startsWith('https://fonts.googleapis.com/')) return route.fulfill({body:'',contentType:'text/css'});
       if (!url.startsWith(base)) return route.abort();
@@ -92,6 +93,11 @@ try {
     await page.addInitScript(() => {
       localStorage.setItem('sakuramori-settings-v1', JSON.stringify({musicSet:true,musicOn:false,sfxOn:false,muted:true,fine:'lean',weather:'low',res:'r50'}));
       const qa=window.qa={ frames:0,lost:false,back:false,attacked:false };
+      const report=console.error.bind(console);
+      console.error=(...args)=>{
+        for (const e of args) if(e instanceof Error)qa.lastError={message:String(e).slice(0,250),stack:String(e.stack).slice(0,500)};
+        report(...args);
+      };
       window.addEventListener('webglcontextlost',()=>qa.lost=true,true);
       window.addEventListener('play',e=>{ if(e.target instanceof HTMLMediaElement)e.target.muted=true; },true);
       window.addEventListener('unhandledrejection',()=>qa.error=true);
@@ -107,8 +113,8 @@ try {
     });
     try {
       await page.goto(base, {waitUntil:'domcontentloaded'});
-      await page.waitForFunction(()=>!!window.__sakura&&!!document.querySelector('#b-new')?.offsetWidth||/失败|打不开|浏览器太旧/.test(document.querySelector('#load-txt')?.textContent||''),null,{timeout:105000});
-      if(!await page.evaluate(()=>!!window.__sakura))throw Error('game startup');
+      await page.waitForFunction(()=>!!window.__sakura&&!!document.querySelector('#b-online')?.offsetWidth||/未能载入|失败|打不开|浏览器太旧/.test(document.querySelector('#load-txt')?.textContent||''),null,{timeout:105000});
+      if(!await page.evaluate(()=>!!document.querySelector('#b-online')?.offsetWidth && document.querySelector('#b-new')?.textContent!=='重新载入'))throw Error('game startup');
       stage='select';
       await act('#b-new');
       await page.locator('#pick-go').waitFor();
@@ -130,12 +136,12 @@ try {
       });
       stage='check';assert.deepEqual(result.ids,[id,id,id]);
       assert.ok(result.day&&result.drawn&&result.frame>start[3]&&result.attacked&&!result.lost&&!result.back&&!result.error);
-      assert.equal(visits,1);assert.equal(missing.size,0);assert.equal(errors.length,0);
+      assert(!notes.some(t=>t.includes('Couldn\'t load texture')),'texture errors');assert.equal(visits,1);assert.equal(missing.size,0);assert.equal(errors.length,0);
       console.log('PASS',id,choice,JSON.stringify(result));passed++;
     } catch(e) {
       const state=await page.evaluate(()=>[document.getElementById('load-txt')?.textContent,document.body.className,window.__sakura?.game?.phase,window.__sakura?.hero?.id,window.__sakura?.hero?.state,window.qa]).catch(()=>null);
-      console.log('FAIL',id,stage,JSON.stringify({state,visits,errors:errors.slice(0,3),notes,missing:[...missing].slice(0,8),count:responses.length,last:responses.slice(-4)}),e.message.slice(0,240));
-      if(stage==='title' && id==='ken')break;
+      console.log('FAIL',id,stage,JSON.stringify({state,visits,errors:errors.slice(0,3),notes,failed:failed.slice(-4),missing:[...missing].slice(0,8),count:responses.length,last:responses.slice(-4)}),e.message.slice(0,240));
+      if(stage==='title'||(id==='ken'&&stage==='select'))break;
     } finally { await ctx.close(); }
   }
 } finally { host.close(); await runner.close(); }
