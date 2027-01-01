@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-15, engine: webkit, target: desktop}
-          - {os: macos-15, engine: webkit, target: iphone}
+          - {os: macos-26, engine: webkit, target: desktop}
+          - {os: macos-26, engine: webkit, target: iphone}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
