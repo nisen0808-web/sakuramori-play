@@ -21,7 +21,7 @@ const host=createServer((req,res)=>{
    if (!file.startsWith(root)||key.includes('..')||!/^(?:index\.html|(?:app|css|lib|assets|js)\/)/.test(key))throw Error('path');
    const meta=statSync(file);
    if(!meta.isFile())throw Error('not a file');
-   res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Content-Length':meta.size});
+   res.writeHead(200,{'Content-Security-Policy':"default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:;",'Content-Type':mime[extname(file)]||'application/octet-stream','Content-Length':meta.size});
    if(req.method==='HEAD')return res.end();
    createReadStream(file).on('error',()=>res.destroy()).pipe(res);
  }catch{res.writeHead(404);res.end();}
@@ -48,6 +48,23 @@ try {
     console.log('CAPABILITY headed',JSON.stringify(support));
   }
   assert(support.webgl2,'Runner does not provide a WebGL 2 context');
+  const textureTest = await runner.newPage();
+  try {
+    await textureTest.goto(base+'assets/meshy/kit_ken_m_dye.webp');
+    const stats=await textureTest.evaluate(async()=>{
+      const blob=await (await fetch(location.href)).blob();
+      const url=URL.createObjectURL(blob);
+      try {
+        const img=new Image();
+        img.src=url;
+        await img.decode();
+        const bitmap=await createImageBitmap(await (await fetch(url)).blob());
+        return [blob.type,blob.size,img.width,bitmap.width];
+      }catch(e){return String(e);}
+      finally{URL.revokeObjectURL(url);}
+    });
+    console.log('DECODE',JSON.stringify(stats));
+  } catch(e) {console.log('DECODE probe error',e.message.slice(0,200));} finally {await textureTest.close();}
   for (const id of heroes) {
     const ctx = await runner.newContext({ ...profile,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block' });
     const page = await ctx.newPage(), errors = [], missing = new Set();
@@ -78,18 +95,13 @@ try {
     const notes=[], responses=[], failed=[];
     let stage='title';
     page.setDefaultTimeout(50000);
-    page.on('console',msg=>{if(msg.type()==='error') {notes.push(msg.text().slice(0,220)); if (notes.length>6)notes.shift();}});
+    page.on('console',msg=>{if(msg.type()==='error' && !msg.text().includes('fonts.googleapis.com')) {notes.push(msg.text().slice(0,220)); if (notes.length>6)notes.shift();}});
     page.on('requestfailed',r=>{if(r.url().startsWith(base)||r.url().startsWith('blob:'))failed.push([r.url().split('?')[0].slice(0,120),r.failure()?.errorText]);});
     page.on('response',r=>{if(r.url().startsWith(base)){responses.push(r.url().slice(base.length).split('?')[0]);if(r.status()>=400)missing.add(responses.at(-1))}});
     page.on('pageerror', e => errors.push(e.message.slice(0,140)));
     page.on('crash', () => errors.push('crashed'));
     page.on('framenavigated', frame => { if (frame===page.mainFrame()) visits++; });
-    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1:)/, async route => {
-      const url = route.request().url();
-      if(url.startsWith('https://fonts.googleapis.com/')) return route.fulfill({body:'',contentType:'text/css'});
-      if (!url.startsWith(base)) return route.abort();
-      return route.continue();
-    });
+    // Let WebKit resolve Blob URLs without any request interception.
     await page.addInitScript(() => {
       localStorage.setItem('sakuramori-settings-v1', JSON.stringify({musicSet:true,musicOn:false,sfxOn:false,muted:true,fine:'lean',weather:'low',res:'r50'}));
       const qa=window.qa={ frames:0,lost:false,back:false,attacked:false };
@@ -141,7 +153,7 @@ try {
     } catch(e) {
       const state=await page.evaluate(()=>[document.getElementById('load-txt')?.textContent,document.body.className,window.__sakura?.game?.phase,window.__sakura?.hero?.id,window.__sakura?.hero?.state,window.qa]).catch(()=>null);
       console.log('FAIL',id,stage,JSON.stringify({state,visits,errors:errors.slice(0,3),notes,failed:failed.slice(-4),missing:[...missing].slice(0,8),count:responses.length,last:responses.slice(-4)}),e.message.slice(0,240));
-      if(stage==='title'||(id==='ken'&&stage==='select'))break;
+      if(stage==='title'||id==='ken'&&['select','enter'].includes(stage)&&!state?.[3])break;
     } finally { await ctx.close(); }
   }
 } finally { host.close(); await runner.close(); }
