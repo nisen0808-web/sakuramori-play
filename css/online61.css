@@ -157,6 +157,56 @@ textarea.launch-copy{display:block;flex:0 0 98%;background:#111828;color:white;b
   .ui3 #activity:has(.launch-start:not([hidden])) #court-bar button span{display:none}
   .ui3 #activity:has(.launch-start:not([hidden])) #court-bar :is(.parade-row,.watch-risk){flex-basis:100%}
 }
+/* 元旦题签沿用旧题眉的位置。背景烟花只在标题可见时播放，不接受任何输入。 */
+.ui3 #title:not(.picking) .sato-mark.launch-wish{
+  display:grid;place-items:center;position:relative;isolation:isolate;flex:none;pointer-events:none;
+  font:900 clamp(17px,min(calc(var(--vh)*4.7),calc(var(--vw)*4)),56px)/1 var(--serif);color:#ffedaf;
+  width:11.8em;height:2em;margin:0 0 min(calc(var(--vh)*1.6),.55em) -.35em;
+  letter-spacing:.075em;white-space:nowrap;text-shadow:0 .055em #6f1326,0 .1em .24em #4e0f28b0
+}
+.ui3 #title .launch-wish::after{content:none}
+.ui3 #title .launch-wish svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1;filter:drop-shadow(0 .14em .2em #3c1029a8)}
+.ui3 #title .launch-wish span{padding-right:.35em}
+.ui3 #title .launch-wish b{font:700 1.17em/1 "Times New Roman",serif;letter-spacing:.025em;margin-right:.15em;color:#ffe48e}
+.ui3 #title.eve:not(.picking) .sato-mark.launch-wish{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);margin:0;font-size:min(calc(var(--vh)*4.2),calc(var(--vw)*4))}
+.ui3 #title.eve h1 small,.ui3 #title.eve .yt-hat::after{display:none}
+.ui3 #title.picking .launch-sky,.ui3 #title.gone .launch-sky,.ui3 #title[hidden] .launch-sky{display:none}
+.ui3 #title .launch-sky{
+  pointer-events:none;position:absolute;z-index:-1;top:0;right:0;width:64%;height:44%;overflow:hidden;
+  background:radial-gradient(ellipse at 50% -14%,#601a42ad,transparent 71%)
+}
+.launch-bloom{position:absolute;left:43%;top:4%;width:min(27%,calc(var(--vh)*30));aspect-ratio:1;animation:wish-bloom 5.4s -1.32s infinite both;
+  background:radial-gradient(#fffdd6 0%,#ffce79ab 3%,#ea603852 12%,transparent 51%)}
+.launch-bloom:nth-child(2){left:15%;top:19%;width:min(17%,calc(var(--vh)*20));animation-delay:-4.3s}
+.launch-bloom:nth-child(3){left:73%;top:35%;width:min(14%,calc(var(--vh)*16));animation-delay:-2.58s}
+.launch-sky i{position:absolute;width:clamp(6px,calc(var(--vh)*1.4),15px);aspect-ratio:1;top:14%;left:35%;background:#fff4ba;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  animation:wish-glint 3s ease-in-out infinite alternate}
+.launch-sky i:nth-of-type(2){top:61%;left:37%;animation-delay:-.5s}
+.launch-sky i:nth-of-type(3){top:30%;left:10%;animation-delay:-1.25s}
+.launch-sky i:nth-of-type(4){top:23%;left:74%;animation-delay:-1.5s}
+.launch-sky i:nth-of-type(5){top:76%;left:65%;animation-delay:-2.6s}
+.launch-sky i:nth-of-type(6){top:56%;left:91%;animation-delay:-1.9s}
+@keyframes wish-bloom{
+  0%,100%{opacity:0;transform:translateY(9%) scale(.09)}
+  6%{opacity:1;transform:translateY(0) scale(.56)}
+  28%{opacity:1;transform:translateY(1%) scale(.91)}
+  61%{opacity:0;transform:translateY(9%) scale(1.08)}
+  62%{opacity:0}
+}
+@keyframes wish-glint{from{opacity:.27;transform:translateY(5px) scale(.55)}to{opacity:.96;transform:translateY(-5px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){
+  .launch-sky i,.launch-bloom{animation:none;opacity:.82}
+}
+@media(max-height:480px){
+  .ui3 #title.eve:not(.picking) .sato-mark.launch-wish{top:45%;font-size:min(calc(var(--vh)*4.5),calc(var(--vw)*4))}
+}
+/* 冬日活动标题居中，火花退到两侧，保留村中雪景。 */
+.ui3 #title.eve:not(.picking) .yt-top{display:none}
+.ui3 #title.eve .launch-sky{width:100%}
+.ui3 #title.eve .launch-bloom:first-child{left:75%;top:34%;width:min(18%,calc(var(--vh)*22))}
+.ui3 #title.eve .launch-bloom:nth-child(2){left:12%;top:36%}
+.ui3 #title.eve .launch-bloom:nth-child(3),.ui3 #title.eve .launch-sky i{display:none}
 
 /* 全屏模态框隔开村庄操作与联机控件。 */
 #sakura-online{container-type:size;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#f9efdc;background:radial-gradient(ellipse at 12% 0%,#70465255,transparent 54%),radial-gradient(ellipse at 83% 100%,#236b7460,transparent 55%),#11192bee;font:500 16px/1.6 "Noto Sans SC","Microsoft YaHei",sans-serif;text-align:left;user-select:none}
@@ -433,4 +483,33 @@ textarea.launch-copy{display:block;flex:0 0 98%;background:#111828;color:white;b
 @media(prefers-reduced-motion:reduce){
   .net-duel .nd-burst b {animation-duration:.3s}
   .net-duel * {transition:none}
+}
+
+/* 与雪地花火架的世界坐标同步。只让近处的一枚展开，保留战场视野。 */
+body.ui3 .ny-fuse,html.ui3 body .ny-fuse{
+  position:fixed;z-index:4;transform:translate(-50%,-50%);width:48px;height:58px;
+  display:block;padding:0;margin:0;border:0;min-width:0;background:none;box-shadow:none;
+  color:#ffedbc;pointer-events:auto;touch-action:manipulation;cursor:pointer;
+}
+html.ui3 body .ny-fuse[hidden]{display:none!important}
+html.ui3 body .ny-fuse span{
+  display:none;position:absolute;left:50%;bottom:91%;transform:translateX(-50%);
+  font:700 13px/1.55 'Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:.6px;
+  color:#fff0c4;text-shadow:0 1px 2px #43151f;border:1px solid #f4c889bd;border-radius:12px;
+  white-space:nowrap;padding:2px 11px;background:linear-gradient(180deg,#633133ee,#3f1f2dec);
+  box-shadow:0 3px 10px #260b1f66;backdrop-filter:blur(3px)
+}
+html.ui3 body .ny-fuse i{
+  display:block;position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(45deg);
+  width:8px;height:8px;background:#ffe6a7;border:1px solid #912837;box-shadow:0 0 0 2px #f2c4779c,0 0 10px #ffad42
+}
+html.ui3 body .ny-fuse.lit i{background:#fffed2;box-shadow:0 0 8px 3px #ffbf32,0 0 13px 4px #ff5d1899}
+html.ui3 body .ny-fuse.lit span{background:linear-gradient(#af3034,#761326);border-color:#ffdd87}
+html.ui3 body .ny-fuse.near span,html.ui3 body .ny-fuse:hover span,html.ui3 body .ny-fuse:focus-visible span{display:block}
+html.ui3 body .ny-fuse.near i,html.ui3 body .ny-fuse:hover i,html.ui3 body .ny-fuse:focus-visible i{display:none}
+html.ui3 body .ny-fuse.spent{pointer-events:none;opacity:.25}
+html.ui3 body .ny-fuse.spent i{background:#7d6671;box-shadow:none}
+@media (pointer:coarse),(max-height:525px){
+ html.ui3 body .ny-fuse{height:42px;width:42px}
+ html.ui3 body .ny-fuse span{font-size:11px;letter-spacing:0;padding:1px 6px}
 }
