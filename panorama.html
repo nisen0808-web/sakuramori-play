@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>樱守之里 · 32∶9 全景版</title>
-<meta name="sakura:version" content="32∶9 全景版 2027.01.01（V61）">
+<meta name="sakura:version" content="32∶9 全景版 2027.01.01（V62）">
 <meta name="sakura:online" content="https://sakuramori.onrender.com">
 <meta name="sakura:feedback" content="https://github.com/nisen0808-web/sakuramori-play/issues/new">
 <meta name="sakura:credits" content="panorama-credits.html">
@@ -26,7 +26,7 @@ addEventListener('error',function(e){if(!window.__sakura&&e.message)sakuraFail('
 </script>
 <script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=337ec90" } }</script>
 <link rel="modulepreload" href="lib/three.module.js?v=337ec90">
-<link rel="modulepreload" href="js/sakura61.js?v=1f75ef52">
+<link rel="modulepreload" href="js/sakura62.js?v=7e28df0d">
 <link rel="icon" type="image/png" href="assets/icons/ui-shrine.png">
 <meta name="description" content="六位守人，十夜守村。建造村落、迎战大妖，或与好友挑战每日同图。">
 <meta property="og:title" content="樱守之里 · 十夜守村">
@@ -118,7 +118,7 @@ body:not(.touch) .title-touch{display:none}
 <link rel="stylesheet" href="css/panorama-gear.css?v=337ec90">
 <link rel="stylesheet" href="css/panorama-flanks.css?v=337ec90">
 <link rel="stylesheet" href="css/save.css?v=337ec90">
-<link rel="stylesheet" href="css/online61.css?v=1f75ef52">
+<link rel="stylesheet" href="css/online62.css?v=7e28df0d">
 <script>window.SAKURA_FILM_PARTS={"assets/opening/opening-cine.webm":{"chunk":3600000,"size":30538089},"assets/opening/opening-std.webm":{"chunk":3600000,"size":30350199},"assets/opening/opening-wide.webm":{"chunk":3600000,"size":30602441},"assets/opening/opening-phone.mp4":{"chunk":3600000,"size":23552102}}</script>
 </head>
 <body>
@@ -142,6 +142,7 @@ body:not(.touch) .title-touch{display:none}
   <p>白日结缘建村，入夜并肩守碑。</p>
   <div id="load"><div id="load-bar"></div></div>
   <div id="load-txt">正在准备 3D 场景…</div>
+<a hidden id="reserve-entry" href="https://sakuramori.onrender.com/backup/" style="color:#ffedc1;font-size:13px">加载困难？进入备用站（存档独立）</a><script>setTimeout(function(){var e=document.getElementById("reserve-entry");if(e&&!window.__sakura)e.hidden=false},12000)</script>
   <div id="title-btns"><button id="b-new">启程</button><button id="b-cont">继续</button></div>
   <div id="pick" hidden></div>
   <p class="muted title-keys"><span data-k="up">W</span><span data-k="left">A</span><span data-k="down">S</span><span data-k="right">D</span> 移动　<span data-k="attack">J</span> 攻击　<span data-k="jump">空格</span> 跳　<span data-k="interact">E</span> 交互　右键拖动转镜头　<span data-k="help">H</span> 查看全部按键</p>
@@ -237,6 +238,6 @@ body:not(.touch) .title-touch{display:none}
   <p><b>操作：</b>{{up}} {{left}} {{down}} {{right}} 移动（方向跟着镜头），快速按两下同一个方向键冲刺一段（一次花 5 点精神力，也就是蓝条；冲的时候照样会挨打），{{attack+}}连斩（第三下最重；上一刀命中后马上接下一刀，伤害更高），{{skill}}、{{skill2}} 两招技能（普攻命中后按可以直接取消收招接技能），{{defend+}}防御，{{quick1}}、{{quick2}} 吃东西，{{tool}} 用道具，{{jump}}跳（空中按 {{attack}} 空斩），{{jutsu}} 忍术、{{jutsuNext}} 换招，{{ultimate}} 奥义（攒满后），{{heavy}} 吃团子，{{interact}} 交互，{{gear}} 角色。这些键和鼠标右键放哪一招，都能在「设置」的「键位和鼠标右键」里改。镜头：右键或中键拖动转（左右拖转方向、上下拖调俯仰），{{camL}}、{{camR}} 也能左右转，滚轮缩放，点小地图旁的罗盘或中键单击回正（俯仰一起回正）。点一下关闭。</p>
 </div></div>
 
-<script type="module" src="js/sakura61.js?v=1f75ef52" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
+<script type="module" src="js/sakura62.js?v=7e28df0d" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
 </body>
 </html>
