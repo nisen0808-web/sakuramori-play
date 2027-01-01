@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>樱守之里 3D 试玩版</title>
-<meta name="sakura:version" content="2027.01.01（337ec90）">
+<meta name="sakura:version" content="2027.01.01（V61）">
+<meta name="sakura:online" content="https://sakuramori.onrender.com">
 <meta name="sakura:feedback" content="https://github.com/nisen0808-web/sakuramori-play/issues/new">
 <meta name="sakura:credits" content="credits.html">
 <link rel="manifest" href="app/manifest.webmanifest">
@@ -25,9 +26,13 @@ addEventListener('error',function(e){if(!window.__sakura&&e.message)sakuraFail('
 </script>
 <script type="importmap">{ "imports": { "three": "./lib/three.module.js?v=337ec90" } }</script>
 <link rel="modulepreload" href="lib/three.module.js?v=337ec90">
-<link rel="modulepreload" href="js/game.js?v=337ec90">
+<link rel="modulepreload" href="js/sakura61.js?v=d9a17fa1">
 <link rel="icon" type="image/png" href="assets/icons/ui-shrine.png">
-<meta name="description" content="一款日式塔防加动作 RPG 的 3D 网页试玩版。从灯、影丸、葵、弁丸、山吹和朔六位守人中选择一位，白天采集建村，任意墙段装门，夜里守住樱守碑。对空靠弓櫓、冰灯笼、雷鼓台和箭楼。类似手游的塔防 ARPG。">
+<meta name="description" content="六位守人，十夜守村。建造村落、迎战大妖，或与好友挑战每日同图。">
+<meta property="og:title" content="樱守之里 · 十夜守村">
+<meta property="og:description" content="白天建村，夜里守碑。看看你能守住多少个夜晚。">
+<meta property="og:image" content="https://nisen0808-web.github.io/sakuramori-play/assets/card-ken.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Laila:wght@600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -113,6 +118,7 @@ body:not(.touch) .title-touch{display:none}
 <link rel="stylesheet" href="css/panorama-gear.css?v=337ec90">
 <link rel="stylesheet" href="css/panorama-flanks.css?v=337ec90">
 <link rel="stylesheet" href="css/save.css?v=337ec90">
+<link rel="stylesheet" href="css/online61.css?v=d9a17fa1">
 <script>window.SAKURA_FILM_PARTS={"assets/opening/opening-cine.webm":{"chunk":3600000,"size":30538089},"assets/opening/opening-std.webm":{"chunk":3600000,"size":30350199},"assets/opening/opening-wide.webm":{"chunk":3600000,"size":30602441},"assets/opening/opening-phone.mp4":{"chunk":3600000,"size":23552102}}</script>
 </head>
 <body>
@@ -127,19 +133,7 @@ body:not(.touch) .title-touch{display:none}
   <div class="op-say" aria-live="polite"></div>
   <div class="op-ctl"><button class="op-snd"></button><button class="op-skip">跳过<kbd>Esc</kbd></button></div>
 </div>
-<script>
-// 第一次打开先盖上片头（js/opening.js 载好后接手）。看过了、系统开着“减弱动态效果”、从失败页直接接着玩、自动检查时不放
-try {
-  if (!(window.parent!==window && new URLSearchParams(location.search).has('sakuraRehearsal')) && !localStorage.getItem('sakuramori-opening-v1') && !sessionStorage.getItem('sakura:restart') && !matchMedia('(prefers-reduced-motion: reduce)').matches && (!navigator.webdriver || window.SAKURA_OPENING === 'on')) {
-    const o = document.getElementById('opening'); o.hidden = false;
-    const skip = o.querySelector('.op-skip');
-    skip.onclick = () => { o.hidden = true; try { localStorage.setItem('sakuramori-opening-v1', '1'); } catch {} };
-    // 片头模块接手时会撤掉这个临时监听。
-    o.earlyEsc = (e) => { if (!o.hidden && e.code === 'Escape') skip.click(); };
-    addEventListener('keydown', o.earlyEsc);
-  }
-} catch {}
-</script>
+
 <div id="title">
   <button id="title-set" data-gl="cog" aria-label="设置">设置</button>
   <button id="title-film">片头</button>
@@ -151,7 +145,7 @@ try {
   <div id="title-btns"><button id="b-new">启程</button><button id="b-cont">继续</button></div>
   <div id="pick" hidden></div>
   <p class="muted title-keys"><span data-k="up">W</span><span data-k="left">A</span><span data-k="down">S</span><span data-k="right">D</span> 移动　<span data-k="attack">J</span> 攻击　<span data-k="jump">空格</span> 跳　<span data-k="interact">E</span> 交互　右键拖动转镜头　<span data-k="help">H</span> 查看全部按键</p>
-  <p class="muted title-touch">左手摇杆移动，右手点按出招，拖空地转镜头</p>
+  <p class="muted title-touch">左手移动，同向连推两下冲刺，右手出招，拖空地转镜头</p>
   <p id="title-foot" hidden></p>
 </div>
 
@@ -243,6 +237,6 @@ try {
   <p><b>操作：</b>{{up}} {{left}} {{down}} {{right}} 移动（方向跟着镜头），快速按两下同一个方向键冲刺一段（一次花 5 点精神力，也就是蓝条；冲的时候照样会挨打），{{attack+}}连斩（第三下最重；上一刀命中后马上接下一刀，伤害更高），{{skill}}、{{skill2}} 两招技能（普攻命中后按可以直接取消收招接技能），{{defend+}}防御，{{quick1}}、{{quick2}} 吃东西，{{tool}} 用道具，{{jump}}跳（空中按 {{attack}} 空斩），{{jutsu}} 忍术、{{jutsuNext}} 换招，{{ultimate}} 奥义（攒满后），{{heavy}} 吃团子，{{interact}} 交互，{{gear}} 角色。这些键和鼠标右键放哪一招，都能在「设置」的「键位和鼠标右键」里改。镜头：右键或中键拖动转（左右拖转方向、上下拖调俯仰），{{camL}}、{{camR}} 也能左右转，滚轮缩放，点小地图旁的罗盘或中键单击回正（俯仰一起回正）。点一下关闭。</p>
 </div></div>
 
-<script type="module" src="js/game.js?v=337ec90" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
+<script type="module" src="js/sakura61.js?v=d9a17fa1" onerror="sakuraFail('游戏脚本没有下载完，请检查网络后刷新')"></script>
 </body>
 </html>
